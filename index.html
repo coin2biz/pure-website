@@ -342,7 +342,23 @@ render();setInterval(render,60000);
 </div>
 </div>
   <script>
-  </script>
+  <section style="background:#0a1530;padding:20px;text-align:center;">
+<h2 style="color:#ffd700;">⚔️ Battle Arena</h2>
+<p style="color:#fff;">Your Card Power: <b id="myPower">120</b></p>
+<p style="color:#fff;">Enemy Power: <b id="enemyPower">100</b></p>
+<button onclick="doBattle()" style="background:#ffd700;padding:12px 20px;border:none;border-radius:10px;font-weight:bold;">BATTLE START</button>
+<p id="battleResult" style="color:#fff;font-weight:bold;margin-top:10px;"></p>
+</section>
+<script>
+function doBattle(){
+let me = 120;
+let enemy = 100 + Math.floor(Math.random()*50);
+document.getElementById('enemyPower').innerText = enemy;
+if(me > enemy){ document.getElementById('battleResult').innerText = "You Win! +10 PURE"; }
+else { document.getElementById('battleResult').innerText = "You Lost, Try Again"; }
+}
+</script>
+</script>
   
 </body>
   
