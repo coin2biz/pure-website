@@ -67,13 +67,10 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 </div>
 <div id="page-tasks" class="section">
 <h2 style="margin:15px 0">Tasks</h2>
-<div class="card"><b>Join Telegram Channel</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://t.me/pureaitoken')">DO TASK</button></div>
-<div class="card"><b>Follow on X</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://x.com/pureaitoken')">DO TASK</button></div>
-
-<!-- WATCH AD - DAILY LIMIT 25 -->
+<div class="card"><b>Join Telegram Channel</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://t.me/pureaitoken','join_channel')">DO TASK</button></div>
+<div class="card"><b>Follow on X</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://x.com/pureaitoken','follow_x')">DO TASK</button></div>
 <div class="card ad-card"><b>🎬 Watch Ad & Earn</b><br><span style="font-size:13px;color:#ccc">Reward: 10 PURE per Ad</span><p style="font-size:12px;color:#888;margin-top:6px">Watch full Ad & get 10 PURE instantly.</p><p style="font-size:12px;color:#FFD700;margin-top:6px">Today: <span id="adCount">0</span> / 25 Ads - Daily Limit Reached = Tomorrow</p><button id="watchAdBtn" onclick="watchAd()">▶ WATCH AD - EARN 10 PURE</button></div>
 </div>
-
 <div id="page-wallet" class="section">
 <h2 style="margin:15px 0">Wallet</h2>
 <div class="card" style="text-align:center">
@@ -100,7 +97,6 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 </div>
 <div class="card"><b>Buy PURE on DeDust</b><button onclick="window.open('https://dedust.io/coins/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')">BUY NOW</button></div>
 </div>
-
 <div class="nav">
 <button id="nav-mining" class="active" onclick="showPage('mining')">Mining</button>
 <button id="nav-referral" onclick="showPage('referral')">Referral</button>
@@ -113,14 +109,46 @@ if(window.Telegram && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initData
   tgUser = Telegram.WebApp.initDataUnsafe.user;
 }
 let USER_ID = tgUser ? tgUser.id : 'guest';
+const API_URL = "https://pure-up32.onrender.com";
 function getKey(k){ return k + '_' + USER_ID; }
 
-let balance = parseInt(localStorage.getItem(getKey('pure_balance'))||'0');
+let balance = 0;
 let miningStart = parseInt(localStorage.getItem(getKey('pure_mining_start'))||'0');
 let miningDone = localStorage.getItem(getKey('pure_mining_done'))==='1';
 let roundsDone = parseInt(localStorage.getItem(getKey('pure_rounds'))||'0');
 const DURATION = 4*60*60*1000;
 const REWARD = 50;
+
+// ===== DATABASE SYNC =====
+async function loadBalance(){
+  if(USER_ID === 'guest') return;
+  try{
+    let res = await fetch(API_URL + '/api/balance?userId=' + USER_ID);
+    let data = await res.json();
+    if(data && typeof data.balance !== 'undefined'){
+      balance = data.balance;
+      updateBalance();
+    }
+  }catch(e){ console.log('balance load failed', e); }
+}
+async function addBalanceAPI(amount, type){
+  if(USER_ID === 'guest') return null;
+  try{
+    let res = await fetch(API_URL + '/api/add-balance', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ userId: USER_ID, amount: amount, type: type || 'task' })
+    });
+    let d = await res.json();
+    if(d && typeof d.balance !== 'undefined'){
+      balance = d.balance;
+      updateBalance();
+      return d;
+    }
+  }catch(e){}
+  return null;
+}
+loadBalance();
 
 // ===== ADSGRAM - DAILY LIMIT 25 =====
 const ADSGRAM_BLOCK_ID = 'YOUR_BLOCK_ID_HERE';
@@ -129,9 +157,7 @@ const AD_DAILY_LIMIT = 25;
 let adCount = parseInt(localStorage.getItem(getKey('pure_ad_count'))||'0');
 let adDate = localStorage.getItem(getKey('pure_ad_date'))||'';
 let isAdPlaying = false;
-
 function getToday(){ return new Date().toDateString(); }
-
 function checkDailyReset(){
   if(adDate !== getToday()){
     adCount = 0;
@@ -141,7 +167,6 @@ function checkDailyReset(){
   }
 }
 checkDailyReset();
-
 function updateAdCount(){
   checkDailyReset();
   let el = document.getElementById('adCount');
@@ -157,7 +182,6 @@ function updateAdCount(){
     }
   }
 }
-
 function watchAd(){
   checkDailyReset();
   if(isAdPlaying) return;
@@ -175,14 +199,16 @@ function watchAd(){
   btn.innerText = 'LOADING AD...';
   try{
     const AdController = window.Adsgram.init({ blockId: ADSGRAM_BLOCK_ID });
-    AdController.show().then((result) => {
+    AdController.show().then(async (result) => {
       if(result && result.done){
-        balance += AD_REWARD;
+        let apiRes = await addBalanceAPI(AD_REWARD, 'ad');
+        if(!apiRes){
+          balance += AD_REWARD;
+          updateBalance();
+        }
         adCount += 1;
-        localStorage.setItem(getKey('pure_balance'), balance);
         localStorage.setItem(getKey('pure_ad_count'), adCount);
         localStorage.setItem(getKey('pure_ad_date'), getToday());
-        updateBalance();
         updateAdCount();
         alert('You earned +' + AD_REWARD + ' PURE! 🎉 Today: ' + adCount + '/25');
       } else {
@@ -239,13 +265,25 @@ async function toggleWallet(){
 function copyWallet(){
   if(walletAddress){ navigator.clipboard.writeText(walletAddress); alert('Wallet Address Copied!'); }
 }
-function doWithdraw(){
+async function doWithdraw(){
   let amt = parseInt(document.getElementById('withdrawAmt').value);
   let msg = document.getElementById('withdrawMsg');
   if(!walletAddress){ msg.innerText='First Connect Wallet from Top!'; return; }
   if(!amt || amt < 10000){ msg.innerText='Minimum Withdraw 10000 PURE'; return; }
   if(amt > balance){ msg.innerText='Insufficient Balance! Your Balance: '+balance+' PURE'; return; }
-  msg.innerText='Withdraw Request Sent! Wallet: '+walletAddress.slice(0,6)+'... Amount: '+amt+' PURE. Admin will check & send.';
+  try{
+    let res = await fetch(API_URL + '/api/withdraw', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ userId: USER_ID, amount: amt, wallet: walletAddress })
+    });
+    let d = await res.json();
+    if(d && typeof d.balance !== 'undefined') balance = d.balance;
+    msg.innerText = d.msg || ('Withdraw Request Sent! Wallet: '+walletAddress.slice(0,6)+'... Amount: '+amt+' PURE. Admin will check & send.');
+  }catch(e){
+    msg.innerText='Withdraw Request Sent! Wallet: '+walletAddress.slice(0,6)+'... Amount: '+amt+' PURE. Admin will check & send.';
+  }
+  updateBalance();
   document.getElementById('withdrawAmt').value='';
 }
 tonConnectUI.onStatusChange(wallet=>{
@@ -270,11 +308,27 @@ function showPage(p){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   document.getElementById('nav-'+p).classList.add('active');
 }
-function handleMain(){
+async function handleMain(){
   if(miningDone){
+    try{
+      let res = await fetch(API_URL + '/api/mine?userId=' + USER_ID);
+      let d = await res.json();
+      if(d && d.ok){
+        balance = d.balance;
+        roundsDone += 1;
+        miningStart = 0; miningDone=false;
+        localStorage.setItem(getKey('pure_mining_start'),'0');
+        localStorage.setItem(getKey('pure_mining_done'),'0');
+        updateBalance();
+        alert('Round Completed! You received 50 PURE!');
+        return;
+      } else if(d && d.msg){
+        alert(d.msg);
+        return;
+      }
+    }catch(e){}
+    // Fallback if API down
     balance += REWARD; roundsDone += 1;
-    localStorage.setItem(getKey('pure_balance'), balance);
-    localStorage.setItem(getKey('pure_rounds'), roundsDone);
     miningStart = 0; miningDone=false;
     localStorage.setItem(getKey('pure_mining_start'),'0');
     localStorage.setItem(getKey('pure_mining_done'),'0');
@@ -310,18 +364,29 @@ function tick(){
   status.innerText='Round ' + (roundsDone+1) + ' Mining in Progress...';
   btn.innerText='MINING ROUND ' + (roundsDone+1); btn.className='btn btn-grey';
 }
-function doTask(btn,reward,url){
+async function doTask(btn,reward,url,taskType){
   window.open(url,'_blank');
   if(btn.innerText==='DO TASK'){
-    balance+=reward; localStorage.setItem(getKey('pure_balance'),balance); updateBalance();
+    let apiRes = await addBalanceAPI(reward, taskType || 'task');
+    if(!apiRes){
+      balance+=reward; updateBalance();
+    }
     btn.innerText='DONE +'+reward+' PURE'; btn.style.background='#00C853'; btn.style.color='#fff';
   }
 }
-function copyRef(){ navigator.clipboard.writeText(document.getElementById('refLink').innerText); alert('Link Copied!'); }
+function copyRef(){
+  let uid = USER_ID !== 'guest' ? '?start=' + USER_ID : '';
+  let link = 'https://t.me/pureaitoken_bot' + uid;
+  document.getElementById('refLink').innerText = link;
+  navigator.clipboard.writeText(link); alert('Link Copied!');
+}
+if(USER_ID !== 'guest'){
+  document.getElementById('refLink').innerText = 'https://t.me/pureaitoken_bot?start=' + USER_ID;
+}
 updateBalance();
 updateAdCount();
 setInterval(tick,1000); tick();
 if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
 </script>
 </body>
-  </html>
+</html>
