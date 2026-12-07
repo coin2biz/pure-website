@@ -149,7 +149,6 @@ async function loadBalance(){
     }
   }catch(e){ console.log('balance load failed', e); }
 }
-// NEW - Bot la irunthu Total Miners eduka
 async function loadTotalMiners(){
   try{
     let res = await fetch(API_URL + '/api/total-miners');
@@ -288,7 +287,7 @@ async function handleMain(){
 }
 function tick(){
   const btn=document.getElementById('mainBtn'); const timer=document.getElementById('timerText'); const status=document.getElementById('statusText'); const fill=document.getElementById('progressFill'); const pText=document.getElementById('progressText');
-  if(miningDone){ timer.innerText='00:00:00'; fill.style.width='100%'; pText.innerText='100%'; status.innerText='Round Complete - Claim Now'; btn.innerText='CLAIM 50 PURE - ROUND ' + (roundsDone+1); btn.className='btn btn-green'; return; }
+  if(miningDone){ timer.innerText='00:00:00'; fill.style.width='100%'; pText.innerText='100%'; status.innerText='Round Complete - Claim Now'; btn.innerText='CLAIM 50 PURE'; btn.className='btn btn-green'; return; }
   if(!miningStart){ timer.innerText='04:00:00'; fill.style.width='0%'; pText.innerText='0%'; status.innerText='Ready to Start Round ' + (roundsDone+1); btn.innerText='START MINING ⛏️'; btn.className='btn btn-gold'; return; }
   let elapsed = Date.now() - miningStart; let left = DURATION - elapsed;
   if(left<=0){ miningDone=true; localStorage.setItem(getKey('pure_mining_done'),'1'); localStorage.setItem(getKey('pure_rounds'), roundsDone); tick(); return; }
