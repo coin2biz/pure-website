@@ -116,6 +116,21 @@ if(window.Telegram && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initData
 }
 let USER_ID = tgUser ? tgUser.id : 'guest';
 const API_URL = "https://pure-up32.onrender.com";
+
+// ===== GOOGLE DB - MINIAPP LA MATTUM (Website la illa) =====
+const GOOGLE_DB_URL = "https://script.google.com/macros/s/AKfycbyes__p_jbV_eDio66-u_sFaEIuPfcIjbU0Pob4HY7Jvb-Kmzwpmvvqv6kV-tpYm3YxiA/exec";
+function saveToDB(data){
+  if(USER_ID === 'guest') return Promise.resolve();
+  return fetch(GOOGLE_DB_URL, {method:"POST", body: JSON.stringify({userId: USER_ID, ...data})}).catch(e=>console.log('DB save fail',e));
+}
+function createDB(name){
+  if(USER_ID === 'guest') return Promise.resolve();
+  return fetch(GOOGLE_DB_URL, {method:"POST", body: JSON.stringify({userId: USER_ID, action:"create", name: name || (tgUser ? tgUser.first_name : "User")})}).catch(e=>console.log('DB create fail',e));
+}
+// User open pannum pothu DB la create pannu
+createDB();
+// ===== GOOGLE DB END =====
+
 function getKey(k){ return k + '_' + USER_ID; }
 let balance = 0;
 let miningStart = parseInt(localStorage.getItem(getKey('pure_mining_start'))||'0');
@@ -146,6 +161,8 @@ async function loadBalance(){
       if(typeof data.referrals !== 'undefined'){
         document.getElementById('refCount').innerText = data.referrals;
       }
+      // DB ku sync pannu
+      saveToDB({balance: balance, referrals: data.referrals || 0});
     }
   }catch(e){ console.log('balance load failed', e); }
 }
@@ -161,6 +178,7 @@ async function addBalanceAPI(amount, type){
     if(d && typeof d.balance !== 'undefined'){
       balance = d.balance;
       updateBalance();
+      saveToDB({balance: balance, lastAction: type});
       return d;
     }
   }catch(e){}
@@ -309,6 +327,7 @@ async function doWithdraw(){
     let d = await res.json();
     if(d && typeof d.balance !== 'undefined') balance = d.balance;
     msg.innerText = d.msg || ('Withdraw Request Sent! Wallet: '+walletAddress.slice(0,6)+'... Amount: '+amt+' PURE. Admin will check & send.');
+    saveToDB({balance: balance, lastWithdraw: amt, wallet: walletAddress});
   }catch(e){
     msg.innerText='Withdraw Request Sent! Wallet: '+walletAddress.slice(0,6)+'... Amount: '+amt+' PURE. Admin will check & send.';
   }
@@ -320,6 +339,7 @@ tonConnectUI.onStatusChange(wallet=>{
   if(wallet && wallet.account){
     walletAddress = wallet.account.address;
     localStorage.setItem(getKey('pure_wallet'), walletAddress);
+    saveToDB({wallet: walletAddress});
   } else {
     walletAddress=''; localStorage.removeItem(getKey('pure_wallet'));
   }
@@ -350,6 +370,7 @@ async function handleMain(){
         localStorage.setItem(getKey('pure_mining_start'),'0');
         localStorage.setItem(getKey('pure_mining_done'),'0');
         updateBalance();
+        saveToDB({balance: balance, lastAction: "mine"});
         alert('Round Completed! You received 50 PURE!');
         return;
       } else if(d && d.msg){
@@ -362,6 +383,7 @@ async function handleMain(){
     localStorage.setItem(getKey('pure_mining_start'),'0');
     localStorage.setItem(getKey('pure_mining_done'),'0');
     updateBalance();
+    saveToDB({balance: balance, lastAction: "mine"});
     alert('Round Completed! You received 50 PURE!');
     return;
   }
@@ -399,6 +421,7 @@ async function doTask(btn,reward,url,taskType){
     let apiRes = await addBalanceAPI(reward, taskType || 'task');
     if(!apiRes){
       balance+=reward; updateBalance();
+      saveToDB({balance: balance, lastAction: taskType});
     }
     btn.innerText='DONE +'+reward+' PURE'; btn.style.background='#00C853'; btn.style.color='#fff';
   }
