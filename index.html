@@ -35,6 +35,7 @@ section{padding:45px 20px}
 <div class="hero">
   <div class="nav">
     <div class="logo"><img src="IMG-20261026-WA2378.jpg" class="logo-icon"></div> PURE AI TOKEN</div>
+    <div id="connect-wallet-btn"></div>
   </div>
   <h1>PURE AI TOKEN<br><span>Powered by $PURE on TON</span></h1>
   <p>Official Website of PURE AI TOKEN. Join our community, check Tokenomics and Roadmap.</p>
@@ -43,6 +44,7 @@ section{padding:45px 20px}
     <div style="font-size:26px; font-weight:900; margin:6px 0;">1 PURE = <span style="color:#00aaff;">0.05 USDT</span></div>
     <div style="font-size:11px; color:#6a9ae0;">Internal points value only. Not a market price.</div>
   </div>
+  <div id="wallet-address" style="display:none; background:#0a1530; border:1px solid #00e676; border-radius:10px; padding:12px; margin-top:12px; font-size:12px; word-break:break-all; text-align:center;"></div>
 </div>
 
 <section>
@@ -136,5 +138,23 @@ function createDB(){
 console.log("PURE DB Connected for Miniapp");
 </script>
 
+<!-- TON CONNECT WALLET -->
+<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+<script>
+    const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+        manifestUrl: 'https://pureaitoken.xyz/tonconnect-manifest.json',
+        buttonRootId: 'connect-wallet-btn'
+    });
+    tonConnectUI.onStatusChange(wallet => {
+        const addrBox = document.getElementById('wallet-address');
+        if (wallet) {
+            addrBox.style.display = 'block';
+            addrBox.innerHTML = '✅ Connected: ' + wallet.account.address;
+        } else {
+            addrBox.style.display = 'none';
+        }
+    });
+</script>
+
 </body>
-</html>
+                                        </html>
