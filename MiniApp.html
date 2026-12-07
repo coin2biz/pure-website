@@ -46,6 +46,9 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .nav button.active{color:#FFD700;font-weight:bold}
 .ad-card{border:1px solid #FFD700 !important}
 .ad-card button:disabled{background:#333;color:#888}
+.hist-item{background:#000;border:1px solid #333;border-radius:10px;padding:12px;margin-top:10px}
+.hist-item p{font-size:12px;color:#ccc;margin-top:3px}
+.hist-badge{font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;background:#FFA500;color:#000}
 </style>
 </head>
 <body>
@@ -95,7 +98,10 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 <button onclick="doWithdraw()">WITHDRAW</button>
 <p id="withdrawMsg" style="font-size:12px;color:#FFD700;margin-top:8px"></p>
 </div>
-<div class="card"><b>Buy PURE on DeDust</b><button onclick="window.open('https://dedust.io/coins/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')">BUY NOW</button></div>
+<div class="card">
+<b>Withdraw History</b>
+<div id="withdrawHistory"><p style="font-size:12px;color:#888;margin-top:8px">No withdrawals yet.</p></div>
+</div>
 </div>
 <div class="nav">
 <button id="nav-mining" class="active" onclick="showPage('mining')">Mining</button>
@@ -120,8 +126,6 @@ const DURATION = 4*60*60*1000;
 const REWARD = 50;
 
 // ===== BOT REFERRAL - SAME AS BOT /referral =====
-// Bot la: link = "https://t.me/pureaitoken_bot?start=" + userId
-// Bot la: /start <id> kudutha thaan +50 varum, vera ethuvum MiniApp la seiya koodathu
 function getRefLink(){
   if(USER_ID === 'guest') return 'https://t.me/pureaitoken_bot';
   return 'https://t.me/pureaitoken_bot?start=' + USER_ID;
@@ -281,6 +285,31 @@ async function toggleWallet(){
 function copyWallet(){
   if(walletAddress){ navigator.clipboard.writeText(walletAddress); alert('Wallet Address Copied!'); }
 }
+
+// ===== WITHDRAW HISTORY =====
+function getWithdrawHistory(){
+  try{ return JSON.parse(localStorage.getItem(getKey('pure_withdraw_history'))||'[]'); }catch(e){ return []; }
+}
+function renderWithdrawHistory(){
+  let el = document.getElementById('withdrawHistory');
+  if(!el) return;
+  let list = getWithdrawHistory();
+  if(!list.length){
+    el.innerHTML = '<p style="font-size:12px;color:#888;margin-top:8px">No withdrawals yet.</p>';
+    return;
+  }
+  el.innerHTML = list.slice().reverse().map(function(h){
+    return '<div class="hist-item"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">'+h.amount+' PURE</b><span class="hist-badge">'+(h.status||'Pending')+'</span></div><p>Wallet: '+h.wallet.slice(0,6)+'...'+h.wallet.slice(-4)+'</p><p>'+h.date+'</p></div>';
+  }).join('');
+}
+function addWithdrawHistory(amount, wallet){
+  let list = getWithdrawHistory();
+  list.push({ amount: amount, wallet: wallet, status: 'Pending', date: new Date().toLocaleString() });
+  localStorage.setItem(getKey('pure_withdraw_history'), JSON.stringify(list));
+  renderWithdrawHistory();
+}
+renderWithdrawHistory();
+
 async function doWithdraw(){
   let amt = parseInt(document.getElementById('withdrawAmt').value);
   let msg = document.getElementById('withdrawMsg');
@@ -299,6 +328,7 @@ async function doWithdraw(){
   }catch(e){
     msg.innerText='Withdraw Request Sent! Wallet: '+walletAddress.slice(0,6)+'... Amount: '+amt+' PURE. Admin will check & send.';
   }
+  addWithdrawHistory(amt, walletAddress);
   updateBalance();
   document.getElementById('withdrawAmt').value='';
 }
@@ -400,4 +430,4 @@ setInterval(tick,1000); tick();
 if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
 </script>
 </body>
-  </html>
+</html>
