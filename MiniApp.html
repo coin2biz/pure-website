@@ -195,14 +195,32 @@ function watchTaskAd(){
     }).catch(()=>{ alert('No Task available right now.'); isTaskAdPlaying = false; updateAdCount(); });
   }catch(e){ alert('Task failed to load. Open in Telegram Mini App.'); isTaskAdPlaying = false; updateAdCount(); }
 }
-const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({ manifestUrl: 'https://raw.githubusercontent.com/ton-community/tutorials/main/03-client/test/public/tonconnect-manifest.json', buttonRootId: null });
+
+// === FIXED WALLET CONNECT FOR MINI APP ===
+const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+  manifestUrl: 'https://pure-up32.onrender.com/tonconnect-manifest.json',
+  buttonRootId: null,
+  actionsConfiguration: {
+    twaReturnUrl: 'https://t.me/pureaitoken_bot/app'
+  }
+});
 let walletAddress = localStorage.getItem(getKey('pure_wallet'))||'';
 function updateWalletUI(){
   const btn = document.getElementById('tonBtn'); const status = document.getElementById('walletStatus'); const addrEl = document.getElementById('walletAddr'); const copyBtn = document.getElementById('copyWalletBtn'); const wInput = document.getElementById('withdrawWallet');
   if(walletAddress){ let short = walletAddress.slice(0,4)+'...'+walletAddress.slice(-4); btn.innerText = short; btn.classList.add('connected'); status.innerText = '● CONNECTED'; status.className='wallet-status status-on'; addrEl.style.display='block'; addrEl.innerText = walletAddress; copyBtn.style.display='block'; if(wInput) wInput.value = walletAddress; }
   else { btn.innerText = 'TON WALLET CONNECT'; btn.classList.remove('connected'); status.innerText = '● NOT CONNECTED'; status.className='wallet-status status-off'; addrEl.style.display='none'; copyBtn.style.display='none'; if(wInput) wInput.value = ''; }
 }
-async function toggleWallet(){ if(walletAddress){ await tonConnectUI.disconnect(); walletAddress=''; localStorage.removeItem(getKey('pure_wallet')); updateWalletUI(); return; } try{ await tonConnectUI.openModal(); }catch(e){ alert('Wallet open failed'); } }
+async function toggleWallet(){
+  if(walletAddress){
+    try{ await tonConnectUI.disconnect(); }catch(e){}
+    walletAddress=''; localStorage.removeItem(getKey('pure_wallet')); updateWalletUI(); return;
+  }
+  try{
+    // Mini App la Modal ah Telegram WebApp la open panna try pannu
+    if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.expand(); }
+    await tonConnectUI.openModal();
+  }catch(e){ alert('Wallet open failed - Tonkeeper App install pannirukka nu paaru da'); }
+}
 function copyWallet(){ if(walletAddress){ navigator.clipboard.writeText(walletAddress); alert('Wallet Address Copied!'); } }
 function getWithdrawHistory(){ try{ return JSON.parse(localStorage.getItem(getKey('pure_withdraw_history'))||'[]'); }catch(e){ return []; } }
 function renderWithdrawHistory(){ let el = document.getElementById('withdrawHistory'); if(!el) return; let list = getWithdrawHistory(); if(!list.length){ el.innerHTML = '<p style="font-size:12px;color:#888;margin-top:8px">No withdrawals yet.</p>'; return; } el.innerHTML = list.slice().reverse().map(function(h){ return '<div class="hist-item"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">'+h.amount+' PURE</b><span class="hist-badge">'+(h.status||'Pending')+'</span></div><p>Wallet: '+h.wallet.slice(0,6)+'...'+h.wallet.slice(-4)+'</p><p>'+h.date+'</p></div>'; }).join(''); }
@@ -217,7 +235,24 @@ async function doWithdraw(){
   catch(e){ msg.innerText='Withdraw Request Sent! Amount: '+amt+' PURE. Admin will check & send.'; }
   addWithdrawHistory(amt, walletAddress); updateBalance(); document.getElementById('withdrawAmt').value='';
 }
-tonConnectUI.onStatusChange(wallet=>{ if(wallet && wallet.account){ walletAddress = wallet.account.address; localStorage.setItem(getKey('pure_wallet'), walletAddress); } else { walletAddress=''; localStorage.removeItem(getKey('pure_wallet')); } updateWalletUI(); });
+tonConnectUI.onStatusChange(wallet=>{
+  if(wallet && wallet.account){
+    // Friendly address ku convert panna TonConnect UI la irukura address ah use pannu
+    walletAddress = wallet.account.address;
+    localStorage.setItem(getKey('pure_wallet'), walletAddress);
+  } else {
+    walletAddress=''; localStorage.removeItem(getKey('pure_wallet'));
+  }
+  updateWalletUI();
+});
+// App open aagumbothu already connected ah nu restore pannu
+tonConnectUI.connectionRestored.then(()=>{
+  if(tonConnectUI.wallet && tonConnectUI.wallet.account){
+    walletAddress = tonConnectUI.wallet.account.address;
+    localStorage.setItem(getKey('pure_wallet'), walletAddress);
+    updateWalletUI();
+  }
+});
 updateWalletUI();
 function updateBalance(){ document.getElementById('balance').innerText = balance; document.querySelectorAll('.bal2').forEach(e=>e.innerText=balance); let wb = document.getElementById('withdrawBalance'); if(wb) wb.value = balance + ' PURE'; }
 function showPage(p){
