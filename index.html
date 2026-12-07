@@ -26,7 +26,6 @@ section{padding:45px 20px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:500px;margin:0 auto}
 .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:500px;margin:0 auto}
 .social-btn{background:#13224a;border:1px solid #2a4a9a55;padding:14px;border-radius:14px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
-.social-btn:hover{background:#1a2f65;border-color:#00aaff}
 .copy-box{background:#060e25;border:1px dashed #2a4a9a;padding:12px;border-radius:10px;margin-top:10px;word-break:break-all;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .footer{text-align:center;padding:30px 20px;color:#4a6aaa;font-size:11px;border-top:1px solid #13224a}
 </style>
@@ -115,6 +114,27 @@ section{padding:45px 20px}
 <div class="footer" style="color:#ffffff;">
   <p>PURE AI TOKEN - All Rights Reserved</p>
 </div>
+
+<!-- HIDDEN: Google Database for Miniapp Only - Website la theriyathu -->
+<script>
+const GOOGLE_DB_URL = "https://script.google.com/macros/s/AKfycbyes__p_jbV_eDio66-u_sFaEIuPfcIjbU0Pob4HY7Jvb-Kmzwpmvvqv6kV-tpYm3YxiA/exec";
+window.PURE_DB = {
+  url: GOOGLE_DB_URL,
+  save: function(data){
+    return fetch(GOOGLE_DB_URL, {method:"POST", body: JSON.stringify(data)});
+  },
+  createDB: function(name){
+    return fetch(GOOGLE_DB_URL, {method:"POST", body: JSON.stringify({name:name})});
+  }
+};
+function createDB(){
+  let name = prompt("Enter Project / DB Name");
+  if(!name) return;
+  window.PURE_DB.createDB(name);
+  alert("Database Name Saved!");
+}
+console.log("PURE DB Connected for Miniapp");
+</script>
 
 </body>
 </html>
