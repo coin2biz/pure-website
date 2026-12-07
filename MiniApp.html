@@ -11,8 +11,8 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .top{background:#000;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #222}
-.top-left{display:flex;align-items:center;gap:10px}
-.top-logo{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.miner-id{font-size:12px;color:#aaa}
+.miner-id b{color:#FFD700;font-size:13px}
 .wallet-btn{background:#0098EA;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
 .wallet-btn.connected{background:#00C853}
 .balance-box{text-align:center;margin:16px 0 8px}
@@ -52,7 +52,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 </style>
 </head>
 <body>
-<div class="top"><div class="top-left"><img src="https://iili.io/n4wIvrx.png" class="top-logo"></div><button id="tonBtn" class="wallet-btn" onclick="toggleWallet()">CONNECT WALLET</button></div>
+<div class="top"><div class="miner-id">Miner's ID: <b id="minerIdTop">...</b></div><button id="tonBtn" class="wallet-btn" onclick="toggleWallet()">TON WALLET CONNECT</button></div>
 <div id="page-mining">
 <div class="balance-box"><h1><span id="balance">0</span> PURE</h1><p>Balance</p><p id="userInfo" style="font-size:11px;color:#666;margin-top:4px"></p></div>
 <div class="coin-wrap"><div class="coin"><img src="https://iili.io/n4wIvrx.png" alt="PURE LOGO"></div></div>
@@ -117,27 +117,24 @@ if(window.Telegram && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initData
 let USER_ID = tgUser ? tgUser.id : 'guest';
 const API_URL = "https://pure-up32.onrender.com";
 function getKey(k){ return k + '_' + USER_ID; }
-
 let balance = 0;
 let miningStart = parseInt(localStorage.getItem(getKey('pure_mining_start'))||'0');
 let miningDone = localStorage.getItem(getKey('pure_mining_done'))==='1';
 let roundsDone = parseInt(localStorage.getItem(getKey('pure_rounds'))||'0');
 const DURATION = 4*60*60*1000;
 const REWARD = 50;
-
-// ===== BOT REFERRAL - SAME AS BOT /referral =====
 function getRefLink(){
   if(USER_ID === 'guest') return 'https://t.me/pureaitoken_bot';
   return 'https://t.me/pureaitoken_bot?start=' + USER_ID;
 }
 function updateRefUI(){
   document.getElementById('refLink').innerText = getRefLink();
+  let topId = document.getElementById('minerIdTop');
+  if(topId) topId.innerText = USER_ID !== 'guest' ? USER_ID : 'Guest';
   let info = document.getElementById('userInfo');
   if(info) info.innerText = USER_ID !== 'guest' ? 'ID: ' + USER_ID : 'Open via Telegram Bot';
 }
 updateRefUI();
-
-// ===== DATABASE SYNC - BOT API MATTUM =====
 async function loadBalance(){
   if(USER_ID === 'guest') return;
   try{
@@ -170,8 +167,6 @@ async function addBalanceAPI(amount, type){
   return null;
 }
 loadBalance();
-
-// ===== ADSGRAM - DAILY LIMIT 25 =====
 const ADSGRAM_BLOCK_ID = 'YOUR_BLOCK_ID_HERE';
 const AD_REWARD = 10;
 const AD_DAILY_LIMIT = 25;
@@ -248,7 +243,6 @@ function watchAd(){
     updateAdCount();
   }
 }
-
 const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
   manifestUrl: 'https://raw.githubusercontent.com/ton-community/tutorials/main/03-client/test/public/tonconnect-manifest.json',
   buttonRootId: null
@@ -268,7 +262,7 @@ function updateWalletUI(){
     copyBtn.style.display='block';
     if(wInput) wInput.value = walletAddress;
   } else {
-    btn.innerText = 'CONNECT WALLET'; btn.classList.remove('connected');
+    btn.innerText = 'TON WALLET CONNECT'; btn.classList.remove('connected');
     status.innerText = '● NOT CONNECTED'; status.className='wallet-status status-off';
     addrEl.style.display='none'; addrEl.innerText='';
     copyBtn.style.display='none';
@@ -285,8 +279,6 @@ async function toggleWallet(){
 function copyWallet(){
   if(walletAddress){ navigator.clipboard.writeText(walletAddress); alert('Wallet Address Copied!'); }
 }
-
-// ===== WITHDRAW HISTORY =====
 function getWithdrawHistory(){
   try{ return JSON.parse(localStorage.getItem(getKey('pure_withdraw_history'))||'[]'); }catch(e){ return []; }
 }
@@ -309,7 +301,6 @@ function addWithdrawHistory(amount, wallet){
   renderWithdrawHistory();
 }
 renderWithdrawHistory();
-
 async function doWithdraw(){
   let amt = parseInt(document.getElementById('withdrawAmt').value);
   let msg = document.getElementById('withdrawMsg');
