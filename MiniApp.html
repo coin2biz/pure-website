@@ -51,7 +51,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 <body>
 <div class="top"><div class="top-left"><img src="https://iili.io/n4wIvrx.png" class="top-logo"></div><button id="tonBtn" class="wallet-btn" onclick="toggleWallet()">CONNECT WALLET</button></div>
 <div id="page-mining">
-<div class="balance-box"><h1><span id="balance">0</span> PURE</h1><p>Balance</p></div>
+<div class="balance-box"><h1><span id="balance">0</span> PURE</h1><p>Balance</p><p id="userInfo" style="font-size:11px;color:#666;margin-top:4px"></p></div>
 <div class="coin-wrap"><div class="coin"><img src="https://iili.io/n4wIvrx.png" alt="PURE LOGO"></div></div>
 <div class="timer-box">
 <h3 id="timerText">04:00:00</h3>
@@ -63,7 +63,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 </div>
 <div id="page-referral" class="section">
 <h2 style="margin:15px 0">Referral</h2>
-<div class="card"><b>Invite Friends - Earn +50 PURE</b><p style="margin-top:8px;color:#ccc;font-size:13px">Friend joins = You get 50 PURE</p><p id="refLink" style="background:#000;padding:10px;border-radius:8px;margin-top:10px;font-size:12px;word-break:break-all">https://t.me/pureaitoken_bot</p><button onclick="copyRef()">COPY LINK</button></div>
+<div class="card"><b>Invite Friends - Earn +50 PURE</b><p style="margin-top:8px;color:#ccc;font-size:13px">Friend joins = You get 50 PURE</p><p id="refLink" style="background:#000;padding:10px;border-radius:8px;margin-top:10px;font-size:12px;word-break:break-all">Loading...</p><button onclick="copyRef()">COPY LINK</button><p style="font-size:12px;color:#aaa;margin-top:10px">Total Referrals: <b id="refCount" style="color:#FFD700">0</b></p><p style="font-size:11px;color:#888;margin-top:4px">Friend unga link la join panna, Bot la irunthu +50 PURE varum. Same Bot logic thaan.</p></div>
 </div>
 <div id="page-tasks" class="section">
 <h2 style="margin:15px 0">Tasks</h2>
@@ -119,7 +119,21 @@ let roundsDone = parseInt(localStorage.getItem(getKey('pure_rounds'))||'0');
 const DURATION = 4*60*60*1000;
 const REWARD = 50;
 
-// ===== DATABASE SYNC =====
+// ===== BOT REFERRAL - SAME AS BOT /referral =====
+// Bot la: link = "https://t.me/pureaitoken_bot?start=" + userId
+// Bot la: /start <id> kudutha thaan +50 varum, vera ethuvum MiniApp la seiya koodathu
+function getRefLink(){
+  if(USER_ID === 'guest') return 'https://t.me/pureaitoken_bot';
+  return 'https://t.me/pureaitoken_bot?start=' + USER_ID;
+}
+function updateRefUI(){
+  document.getElementById('refLink').innerText = getRefLink();
+  let info = document.getElementById('userInfo');
+  if(info) info.innerText = USER_ID !== 'guest' ? 'ID: ' + USER_ID : 'Open via Telegram Bot';
+}
+updateRefUI();
+
+// ===== DATABASE SYNC - BOT API MATTUM =====
 async function loadBalance(){
   if(USER_ID === 'guest') return;
   try{
@@ -128,6 +142,9 @@ async function loadBalance(){
     if(data && typeof data.balance !== 'undefined'){
       balance = data.balance;
       updateBalance();
+      if(typeof data.referrals !== 'undefined'){
+        document.getElementById('refCount').innerText = data.referrals;
+      }
     }
   }catch(e){ console.log('balance load failed', e); }
 }
@@ -227,7 +244,6 @@ function watchAd(){
     updateAdCount();
   }
 }
-// ===== ADSGRAM END =====
 
 const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
   manifestUrl: 'https://raw.githubusercontent.com/ton-community/tutorials/main/03-client/test/public/tonconnect-manifest.json',
@@ -327,7 +343,6 @@ async function handleMain(){
         return;
       }
     }catch(e){}
-    // Fallback if API down
     balance += REWARD; roundsDone += 1;
     miningStart = 0; miningDone=false;
     localStorage.setItem(getKey('pure_mining_start'),'0');
@@ -375,13 +390,9 @@ async function doTask(btn,reward,url,taskType){
   }
 }
 function copyRef(){
-  let uid = USER_ID !== 'guest' ? '?start=' + USER_ID : '';
-  let link = 'https://t.me/pureaitoken_bot' + uid;
+  let link = getRefLink();
   document.getElementById('refLink').innerText = link;
-  navigator.clipboard.writeText(link); alert('Link Copied!');
-}
-if(USER_ID !== 'guest'){
-  document.getElementById('refLink').innerText = 'https://t.me/pureaitoken_bot?start=' + USER_ID;
+  navigator.clipboard.writeText(link); alert('Link Copied! ' + link);
 }
 updateBalance();
 updateAdCount();
@@ -389,4 +400,4 @@ setInterval(tick,1000); tick();
 if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
 </script>
 </body>
-</html>
+  </html>
