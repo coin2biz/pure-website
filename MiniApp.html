@@ -18,6 +18,10 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 .balance-box{text-align:center;margin:16px 0 8px}
 .balance-box h1{font-size:28px;font-weight:700}
 .balance-box p{color:#aaa;font-size:14px;margin-top:4px}
+.stats-box{display:flex;gap:10px;margin:12px 15px}
+.stats-item{flex:1;background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px;text-align:center}
+.stats-item b{color:#FFD700;font-size:18px;display:block}
+.stats-item span{font-size:11px;color:#aaa}
 .coin-wrap{text-align:center;margin:22px 0}
 .coin{width:230px;height:230px;border-radius:50%;background:#1e3a8a;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 50px rgba(30,58,138,.8);overflow:hidden;border:3px solid #2a4fb0}
 .coin img{width:100%;height:100%;object-fit:cover}
@@ -55,6 +59,10 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 <div class="top"><div class="miner-id">Miner's ID: <b id="minerIdTop">...</b></div><button id="tonBtn" class="wallet-btn" onclick="toggleWallet()">TON WALLET CONNECT</button></div>
 <div id="page-mining">
 <div class="balance-box"><h1><span id="balance">0</span> PURE</h1><p>Balance</p><p id="userInfo" style="font-size:11px;color:#666;margin-top:4px"></p></div>
+<div class="stats-box">
+<div class="stats-item"><b id="totalMiners">...</b><span>👥 Total Miners</span></div>
+<div class="stats-item"><b id="totalMined">...</b><span>⛏️ Total Mined</span></div>
+</div>
 <div class="coin-wrap"><div class="coin"><img src="https://iili.io/n4wIvrx.png" alt="PURE LOGO"></div></div>
 <div class="timer-box">
 <h3 id="timerText">04:00:00</h3>
@@ -141,6 +149,19 @@ async function loadBalance(){
     }
   }catch(e){ console.log('balance load failed', e); }
 }
+// NEW - Bot la irunthu Total Miners eduka
+async function loadTotalMiners(){
+  try{
+    let res = await fetch(API_URL + '/api/total-miners');
+    let d = await res.json();
+    if(d && typeof d.totalMiners !== 'undefined'){
+      document.getElementById('totalMiners').innerText = d.totalMiners.toLocaleString();
+      document.getElementById('totalMined').innerText = d.totalMined.toLocaleString() + ' PURE';
+    }
+  }catch(e){ console.log('total miners load failed', e); }
+}
+loadTotalMiners();
+setInterval(loadTotalMiners, 30000);
 async function addBalanceAPI(amount, type){
   if(!USER_ID) return null;
   try{
@@ -195,8 +216,6 @@ function watchTaskAd(){
     }).catch(()=>{ alert('No Task available right now.'); isTaskAdPlaying = false; updateAdCount(); });
   }catch(e){ alert('Task failed to load. Open in Telegram Mini App.'); isTaskAdPlaying = false; updateAdCount(); }
 }
-
-// === FIXED WALLET CONNECT FOR MINI APP ===
 const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
   manifestUrl: 'https://pure-up32.onrender.com/tonconnect-manifest.json',
   buttonRootId: null,
@@ -216,7 +235,6 @@ async function toggleWallet(){
     walletAddress=''; localStorage.removeItem(getKey('pure_wallet')); updateWalletUI(); return;
   }
   try{
-    // Mini App la Modal ah Telegram WebApp la open panna try pannu
     if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.expand(); }
     await tonConnectUI.openModal();
   }catch(e){ alert('Wallet open failed - Tonkeeper App install pannirukka nu paaru da'); }
@@ -237,7 +255,6 @@ async function doWithdraw(){
 }
 tonConnectUI.onStatusChange(wallet=>{
   if(wallet && wallet.account){
-    // Friendly address ku convert panna TonConnect UI la irukura address ah use pannu
     walletAddress = wallet.account.address;
     localStorage.setItem(getKey('pure_wallet'), walletAddress);
   } else {
@@ -245,7 +262,6 @@ tonConnectUI.onStatusChange(wallet=>{
   }
   updateWalletUI();
 });
-// App open aagumbothu already connected ah nu restore pannu
 tonConnectUI.connectionRestored.then(()=>{
   if(tonConnectUI.wallet && tonConnectUI.wallet.account){
     walletAddress = tonConnectUI.wallet.account.address;
