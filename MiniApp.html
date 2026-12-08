@@ -66,7 +66,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 <div class="balance-box"><h1><span id="balance">0</span> PURE</h1><p>Balance</p><p id="vipLabel" style="font-size:13px;color:#FFD700;font-weight:bold;margin-top:4px">🆓 FREE USER</p><p id="userInfo" style="font-size:11px;color:#666;margin-top:4px"></p></div>
 <div class="stats-box"><div class="stats-item"><b id="totalMiners">...</b><span>👥 Total Miners</span></div><div class="stats-item"><b id="totalMined">...</b><span>⛏️ Total Mined</span></div></div>
 <div class="coin-wrap"><div class="coin"><img src="https://iili.io/n4wIvrx.png" alt="PURE LOGO"></div></div>
-<div class="timer-box"><h3 id="timerText">04:00:00</h3><p id="statusText" style="color:#aaa;font-size:13px;margin-top:5px">Ready to Start Round</p><div class="progress"><div class="progress-fill" id="progressFill"></div></div><p style="font-size:12px;color:#888"><span id="progressText">0%</span> Completed - This Round: <span id="roundRewardText">50 PURE</span></p></div>
+<div class="timer-box"><h3 id="timerText">04:00:00</h3><p id="statusText" style="color:#aaa;font-size:13px;margin-top:5px">Ready to Start</p><div class="progress"><div class="progress-fill" id="progressFill"></div></div><p style="font-size:12px;color:#888"><span id="progressText">0%</span> Completed - Reward: <span id="roundRewardText">50 PURE</span></p></div>
 <button id="mainBtn" class="btn btn-gold" onclick="handleMain()">START MINING ⛏️</button>
 </div>
 <div id="page-vip" class="section">
@@ -104,6 +104,7 @@ let tgUser = (window.Telegram && Telegram.WebApp.initDataUnsafe && Telegram.WebA
 let USER_ID = tgUser ? tgUser.id : null;
 const API_URL = "https://pure-up32.onrender.com";
 const ADMIN_WALLET = "UQAEDooFclpORMBH4KHniCJq1O46wEyJ1hGzudZjXpR4P6Bg";
+const WITHDRAW_WALLET = "UQCiaxkBjc3BYLxcw4Zf63CmEx0SI7jfA8bkS29dSrvhig0V";
 function getKey(k){ return k + '_' + (USER_ID || 'guest'); }
 let balance = 0;
 let miningStart = parseInt(localStorage.getItem(getKey('pure_mining_start'))||'0');
@@ -238,21 +239,21 @@ async function handleMain(){
   DURATION = getDuration(); REWARD = getReward();
   if(miningDone){
     try{ let res = await fetch(API_URL + '/api/mine?userId=' + USER_ID); let d = await res.json(); if(d && d.ok){ balance = d.balance; roundsDone += 1; miningStart = 0; miningDone=false; localStorage.setItem(getKey('pure_mining_start'),'0'); localStorage.setItem(getKey('pure_mining_done'),'0'); updateBalance(); alert('Round Completed! +'+REWARD+' PURE!'); return; } else if(d && d.msg){ alert(d.msg); return; } }catch(e){}
-    balance += REWARD; roundsDone += 1; miningStart = 0; miningDone=false; localStorage.setItem(getKey('pure_mining_start'),'0'); localStorage.setItem(getKey('pure_mining_done'),'0'); updateBalance(); alert('Round Completed! +'+REWARD+' PURE!'); return;
+    balance += REWARD; roundsDone += 1; miningStart = 0; miningDone=false; localStorage.setItem(getKey('pure_mining_start'),'0'); localStorage.setItem(getKey('pure_mining_done'),'0'); updateBalance(); alert('Completed! +'+REWARD+' PURE!'); return;
   }
   if(!miningStart){ miningStart = Date.now(); localStorage.setItem(getKey('pure_mining_start'), miningStart); }
 }
 function tick(){
   DURATION = getDuration(); REWARD = getReward();
   const btn=document.getElementById('mainBtn'); const timer=document.getElementById('timerText'); const status=document.getElementById('statusText'); const fill=document.getElementById('progressFill'); const pText=document.getElementById('progressText');
-  if(miningDone){ timer.innerText='00:00:00'; fill.style.width='100%'; pText.innerText='100%'; status.innerText='Round Complete - Claim Now'; btn.innerText='CLAIM '+REWARD+' PURE'; btn.className='btn btn-green'; return; }
-  if(!miningStart){ let h = Math.floor(DURATION/3600000); timer.innerText = (h<10?'0'+h:h)+':00:00'; fill.style.width='0%'; pText.innerText='0%'; status.innerText='Ready to Start Round ' + (roundsDone+1); btn.innerText='START MINING ⛏️'; btn.className='btn btn-gold'; return; }
+  if(miningDone){ timer.innerText='00:00:00'; fill.style.width='100%'; pText.innerText='100%'; status.innerText='Complete - Claim Now'; btn.innerText='CLAIM '+REWARD+' PURE'; btn.className='btn btn-green'; return; }
+  if(!miningStart){ let h = Math.floor(DURATION/3600000); timer.innerText = (h<10?'0'+h:h)+':00:00'; fill.style.width='0%'; pText.innerText='0%'; status.innerText='Ready to Start'; btn.innerText='START MINING ⛏️'; btn.className='btn btn-gold'; return; }
   let elapsed = Date.now() - miningStart; let left = DURATION - elapsed;
   if(left<=0){ miningDone=true; localStorage.setItem(getKey('pure_mining_done'),'1'); localStorage.setItem(getKey('pure_rounds'), roundsDone); tick(); return; }
   let h = Math.floor(left/3600000); let m = Math.floor((left%3600000)/60000); let s = Math.floor((left%60000)/1000);
   timer.innerText = (h<10?'0'+h:h)+':'+(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
   let pct = Math.floor((elapsed/DURATION)*100); fill.style.width = pct+'%'; pText.innerText = pct+'%';
-  status.innerText = 'Mining... Round ' + (roundsDone+1) + ' - Reward: ' + REWARD + ' PURE';
+  status.innerText = 'Mining... - Reward: ' + REWARD + ' PURE';
   btn.innerText = 'MINING... ⛏️'; btn.className='btn btn-grey'; btn.disabled=true;
 }
 setInterval(tick, 1000); tick();
