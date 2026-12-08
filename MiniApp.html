@@ -83,6 +83,7 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 <div class="card"><b>Join Telegram Channel</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://t.me/pureaitoken','join_channel')">DO TASK</button></div>
 <div class="card"><b>Follow on X</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://x.com/pureaitoken','follow_x')">DO TASK</button></div>
 <div class="card" style="border-color:#00C853 !important"><b>💱 Buy PURE on DeDust.io</b><br><span style="font-size:13px;color:#ccc">Buy PURE / TON directly on DeDust DEX</span><button onclick="window.open('https://dedust.io/swap/TON/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')" style="background:#00C853;color:#fff">🟢 BUY PURE ON DEDUST</button><p style="font-size:11px;color:#888;margin-top:8px">PURE: EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf</p></div>
+<div class="card" style="border-color:#FFD700 !important"><b>🎁 HOLD 1M - CLAIM 100K FREE</b><br><span style="font-size:13px;color:#ccc">Wallet la 1M PURE Hold iruntha 100K FREE!</span><p style="font-size:12px;color:#00C853;margin-top:6px">Your Hold: <b id="holdInTask">0</b> PURE</p><p style="font-size:11px;color:#888;margin-top:4px">Only 100 Members | One Time Only</p><button id="holdClaimBtn" onclick="claimHoldBonus()" style="background:#FFD700;color:#000">🎁 CLAIM 100K FREE</button></div>
 <div class="card ad-card" style="border-color:#888 !important;opacity:0.7"><b>✅ Task Ad - Complete Task</b><br><span style="font-size:13px;color:#ccc">Complete the full task to continue</span><p style="font-size:12px;color:#888;margin-top:6px">Support the app by completing the task.</p><button disabled style="background:#333;color:#888">⏳ COMING SOON</button></div>
 </div>
 <div id="page-wallet" class="section">
@@ -114,7 +115,7 @@ let miningStart = parseInt(localStorage.getItem(getKey('pure_mining_start'))||'0
 let miningDone = localStorage.getItem(getKey('pure_mining_done'))==='1';
 let roundsDone = parseInt(localStorage.getItem(getKey('pure_rounds'))||'0');
 async function loadHoldBalance(){
-  if(!walletAddress){ let t=document.getElementById('holdBalanceTop'); if(t) t.innerText='0'; return; }
+  if(!walletAddress){ let t=document.getElementById('holdBalanceTop'); if(t) t.innerText='0'; let ht=document.getElementById('holdInTask'); if(ht) ht.innerText='0'; return; }
   try{
     let res = await fetch('https://tonapi.io/v2/accounts/' + walletAddress + '/jettons?limit=100');
     let data = await res.json();
@@ -132,7 +133,25 @@ async function loadHoldBalance(){
     holdBalance = Math.floor(found);
     let top = document.getElementById('holdBalanceTop'); if(top) top.innerText = holdBalance.toLocaleString();
     let h2 = document.getElementById('holdBalance2'); if(h2) h2.innerText = holdBalance.toLocaleString();
+    let ht = document.getElementById('holdInTask'); if(ht) ht.innerText = holdBalance.toLocaleString();
+    updateHoldClaimBtn();
   }catch(e){}
+}
+function updateHoldClaimBtn(){
+  let btn = document.getElementById('holdClaimBtn'); if(!btn) return;
+  if(localStorage.getItem(getKey('pure_hold_claimed'))==='1'){ btn.innerText='✅ ALREADY CLAIMED'; btn.disabled=true; btn.style.background='#333'; btn.style.color='#888'; return; }
+  if(holdBalance >= 1000000){ btn.innerText='🎁 CLAIM 100K FREE'; btn.disabled=false; btn.style.background='#FFD700'; btn.style.color='#000'; }
+  else { btn.innerText='Need 1M Hold - Your Hold: '+holdBalance.toLocaleString(); btn.disabled=false; }
+}
+async function claimHoldBonus(){
+  if(localStorage.getItem(getKey('pure_hold_claimed'))==='1'){ alert('Already Claimed!'); return; }
+  if(!walletAddress){ alert('First Connect Wallet!'); await toggleWallet(); return; }
+  await loadHoldBalance();
+  if(holdBalance < 1000000){ alert('Need 1M PURE Hold!\nYour Hold: '+holdBalance.toLocaleString()+' PURE\nDedust la Buy panni Hold pannu da!'); return; }
+  if(!confirm('Hold 1M Confirmed ✅\nClaim 100K FREE pannalama?')) return;
+  let d = await addBalanceAPI(100000, 'hold_bonus_1M');
+  if(d){ localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('🎁 100K FREE Claimed! Balance la add aayiduchu!'); }
+  else { balance += 100000; updateBalance(); localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('🎁 100K FREE Claimed!'); }
 }
 const VIP_LEVELS = {
   silver: { name:"SILVER", emoji:"🥈", priceTON:1, reward:500, hours:24, days:30 },
@@ -234,6 +253,7 @@ async function doWithdraw(){
 tonConnectUI.onStatusChange(wallet=>{ if(wallet && wallet.account){ walletAddress = wallet.account.address; localStorage.setItem(getKey('pure_wallet'), walletAddress); } else { walletAddress=''; localStorage.removeItem(getKey('pure_wallet')); } updateWalletUI(); });
 tonConnectUI.connectionRestored.then(()=>{ if(tonConnectUI.wallet && tonConnectUI.wallet.account){ walletAddress = tonConnectUI.wallet.account.address; localStorage.setItem(getKey('pure_wallet'), walletAddress); updateWalletUI(); } });
 updateWalletUI();
+updateHoldClaimBtn();
 function updateBalance(){ document.getElementById('balance').innerText = balance; document.querySelectorAll('.bal2').forEach(e=>e.innerText=balance); }
 function showPage(p){
   document.getElementById('page-mining').style.display = p==='mining' ? 'block' : 'none';
@@ -243,6 +263,7 @@ function showPage(p){
   if(p==='wallet' || p==='referral') loadBalance();
   if(p==='vip') renderVIP();
   if(p==='mining' && walletAddress) loadHoldBalance();
+  if(p==='tasks'){ updateHoldClaimBtn(); if(walletAddress) loadHoldBalance(); }
 }
 async function handleMain(){
   if(!USER_ID){ alert('Open via Telegram Bot!'); return; }
