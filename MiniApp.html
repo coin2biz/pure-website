@@ -84,6 +84,9 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 <div class="card"><b>Follow on X</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://x.com/pureaitoken','follow_x')">DO TASK</button></div>
 <div class="card" style="border-color:#00C853 !important"><b>💱 Buy PURE on DeDust.io</b><br><span style="font-size:13px;color:#ccc">Buy PURE / TON directly on DeDust DEX</span><button onclick="window.open('https://dedust.io/swap/TON/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')" style="background:#00C853;color:#fff">🟢 BUY PURE ON DEDUST</button><p style="font-size:11px;color:#888;margin-top:8px">PURE: EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf</p></div>
 <div class="card" style="border-color:#FFD700 !important"><b>🎁 HOLD 1M - CLAIM 100K FREE</b><br><span style="font-size:13px;color:#ccc">Hold 1M PURE in Wallet to Get 100K FREE!</span><p style="font-size:12px;color:#00C853;margin-top:6px">Your Hold: <b id="holdInTask">0</b> PURE</p><p style="font-size:11px;color:#888;margin-top:4px">Only 100 Members | One Time Only</p><button id="holdClaimBtn" onclick="claimHoldBonus()" style="background:#FFD700;color:#000">CLAIM 100K</button></div>
+<div class="card" style="border-color:#FFD700 !important"><b>🤝 PARTNERSHIP</b><br><span style="font-size:13px;color:#ccc">1. Hold 1M PURE in Wallet<br>2. Total 3000 Followers Across All Social Media<br>3. Daily Promote Poster<br>4. X, Telegram, Facebook, Instagram Active</span><p style="font-size:12px;color:#00C853;margin-top:8px">Your Hold: <b id="holdInPartner">0</b> PURE</p><button id="partnerCheckBtn" onclick="checkPartnerHold()">CHECK HOLD 1M</button></div>
+<div id="partnerForm" style="display:none"><div class="card" style="border-color:#00C853 !important"><b>Partnership Application Form</b><label>Channel / Page Name</label><input type="text" id="pName" placeholder="Your Channel Name"><label>Telegram Channel Link</label><input type="text" id="pTelegram" placeholder="https://t.me/..."><label>X Account Link</label><input type="text" id="pX" placeholder="https://x.com/..."><label>Facebook Page Link</label><input type="text" id="pFB" placeholder="https://facebook.com/..."><label>Instagram Page Link</label><input type="text" id="pInsta" placeholder="https://instagram.com/..."><label>Total Followers (All Social Media)</label><input type="number" id="pFollowers" placeholder="Ex: 3000"><label>Wallet Address</label><input type="text" id="pWallet" placeholder="Your TON Wallet" readonly><button onclick="submitPartnerForm()">SUBMIT APPLICATION</button><p id="partnerMsg" style="font-size:12px;color:#00C853;margin-top:8px"></p></div></div>
+<div id="partnerLocked" style="display:none"><div class="card"><b>Need 1M PURE Hold To Apply</b><br><span style="font-size:13px;color:#ccc">Buy 1M PURE on DeDust and Hold in Wallet</span><button onclick="window.open('https://dedust.io/swap/TON/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')" style="background:#00C853;color:#fff">BUY 1M PURE</button></div></div>
 <div class="card ad-card" style="border-color:#888 !important;opacity:0.7"><b>✅ Task Ad - Complete Task</b><br><span style="font-size:13px;color:#ccc">Complete the full task to continue</span><p style="font-size:12px;color:#888;margin-top:6px">Support the app by completing the task.</p><button disabled style="background:#333;color:#888">⏳ COMING SOON</button></div>
 </div>
 <div id="page-wallet" class="section">
@@ -134,6 +137,7 @@ async function loadHoldBalance(){
     let top = document.getElementById('holdBalanceTop'); if(top) top.innerText = holdBalance.toLocaleString();
     let h2 = document.getElementById('holdBalance2'); if(h2) h2.innerText = holdBalance.toLocaleString();
     let ht = document.getElementById('holdInTask'); if(ht) ht.innerText = holdBalance.toLocaleString();
+    let hp = document.getElementById('holdInPartner'); if(hp) hp.innerText = holdBalance.toLocaleString();
     updateHoldClaimBtn();
   }catch(e){}
 }
@@ -152,6 +156,35 @@ async function claimHoldBonus(){
   let d = await addBalanceAPI(100000, 'hold_bonus_1M');
   if(d){ localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('100K FREE Claimed! Added to Balance!'); }
   else { balance += 100000; updateBalance(); localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('100K FREE Claimed!'); }
+}
+function checkPartnerHold(){
+  if(!walletAddress){ alert('First Connect Wallet!'); return; }
+  loadHoldBalance();
+  setTimeout(()=>{
+    let hp = document.getElementById('holdInPartner');
+    if(hp) hp.innerText = holdBalance.toLocaleString();
+    if(holdBalance >= 1000000){
+      document.getElementById('partnerForm').style.display = 'block';
+      document.getElementById('partnerLocked').style.display = 'none';
+      document.getElementById('pWallet').value = walletAddress;
+    } else {
+      document.getElementById('partnerForm').style.display = 'none';
+      document.getElementById('partnerLocked').style.display = 'block';
+      alert('Need 1M PURE Hold!\nYour Hold: '+holdBalance.toLocaleString());
+    }
+  }, 1500);
+}
+function submitPartnerForm(){
+  let name = document.getElementById('pName').value;
+  let tg = document.getElementById('pTelegram').value;
+  let x = document.getElementById('pX').value;
+  let fb = document.getElementById('pFB').value;
+  let insta = document.getElementById('pInsta').value;
+  let followers = document.getElementById('pFollowers').value;
+  if(!name || !tg || !x || !fb || !insta || !followers){ alert('Fill All Fields!'); return; }
+  if(parseInt(followers) < 3000){ alert('Need Total 3000 Followers!'); return; }
+  document.getElementById('partnerMsg').innerText = 'Application Submitted! Admin will review within 24 Hours.';
+  alert('Partnership Application Submitted!');
 }
 const VIP_LEVELS = {
   silver: { name:"SILVER", emoji:"🥈", priceTON:1, reward:500, hours:24, days:30 },
