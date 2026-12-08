@@ -76,7 +76,7 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 </div>
 <div id="page-referral" class="section">
 <h2 style="margin:15px 0">Referral</h2>
-<div class="card"><b>Invite Friends - Earn +50 PURE</b><p style="margin-top:8px;color:#ccc;font-size:13px">Friend joins = You get 50 PURE</p><p id="refLink" style="background:#000;padding:10px;border-radius:8px;margin-top:10px;font-size:12px;word-break:break-all">Loading...</p><button onclick="copyRef()">COPY LINK</button><p style="font-size:12px;color:#aaa;margin-top:10px">Total Referrals: <b id="refCount" style="color:#FFD700">0</b></p></div>
+<div class="card"><b>Invite Friends - Earn +50 PURE</b><p style="margin-top:8px;color:#ccc;font-size:13px">Friend joins = You get 50 PURE</p><p id="refLink" style="background:#000;padding:10px;border-radius:8px;margin-top:10px;font-size:12px;word-break:break-all;color:#fff">Loading...</p><button onclick="copyRef()">COPY LINK</button><p style="font-size:12px;color:#aaa;margin-top:10px">Total Referrals: <b id="refCount" style="color:#FFD700">0</b></p></div>
 </div>
 <div id="page-tasks" class="section">
 <h2 style="margin:15px 0">Tasks</h2>
@@ -84,8 +84,8 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 <div class="card"><b>Follow on X</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://x.com/pureaitoken','follow_x')">DO TASK</button></div>
 <div class="card" style="border-color:#00C853 !important"><b>💱 Buy PURE on DeDust.io</b><br><span style="font-size:13px;color:#ccc">Buy PURE / TON directly on DeDust DEX</span><button onclick="window.open('https://dedust.io/swap/TON/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')" style="background:#00C853;color:#fff">🟢 BUY PURE ON DEDUST</button><p style="font-size:11px;color:#888;margin-top:8px">PURE: EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf</p></div>
 <div class="card" style="border-color:#FFD700 !important"><b>🎁 HOLD 1M - CLAIM 100K FREE</b><br><span style="font-size:13px;color:#ccc">Hold 1M PURE in Wallet to Get 100K FREE!</span><p style="font-size:12px;color:#00C853;margin-top:6px">Your Hold: <b id="holdInTask">0</b> PURE</p><p style="font-size:11px;color:#888;margin-top:4px">Only 100 Members | One Time Only</p><button id="holdClaimBtn" onclick="claimHoldBonus()" style="background:#FFD700;color:#000">CLAIM 100K</button></div>
-<div class="card" style="border-color:#FFD700 !important"><b>🤝 PARTNERSHIP</b><br><span style="font-size:13px;color:#ccc">1. Hold 1M PURE in Wallet<br>2. Total 3000 Followers Across All Social Media<br>3. Daily Promote Poster<br>4. X, Telegram, Facebook, Instagram Active</span><p style="font-size:12px;color:#00C853;margin-top:8px">Your Hold: <b id="holdInPartner">0</b> PURE</p><button id="partnerCheckBtn" onclick="checkPartnerHold()">CHECK HOLD 1M</button></div>
-<div id="partnerForm" style="display:none"><div class="card" style="border-color:#00C853 !important"><b>Partnership Application Form</b><label>Channel / Page Name</label><input type="text" id="pName" placeholder="Your Channel Name"><label>Telegram Channel Link</label><input type="text" id="pTelegram" placeholder="https://t.me/..."><label>X Account Link</label><input type="text" id="pX" placeholder="https://x.com/..."><label>Facebook Page Link</label><input type="text" id="pFB" placeholder="https://facebook.com/..."><label>Instagram Page Link</label><input type="text" id="pInsta" placeholder="https://instagram.com/..."><label>Total Followers (All Social Media)</label><input type="number" id="pFollowers" placeholder="Ex: 3000"><label>Wallet Address</label><input type="text" id="pWallet" placeholder="Your TON Wallet" readonly><button onclick="submitPartnerForm()">SUBMIT APPLICATION</button><p id="partnerMsg" style="font-size:12px;color:#00C853;margin-top:8px"></p></div></div>
+<div class="card" style="border-color:#FFD700 !important"><b>🤝 PARTNERSHIP</b><br><span style="font-size:13px;color:#ccc">1. Hold 1M PURE in Wallet<br>2. Total 1000 Followers Across All Social Media<br>3. Daily Promote Poster<br>4. X, Telegram, Facebook, Instagram Active</span><p style="font-size:12px;color:#00C853;margin-top:8px">Your Hold: <b id="holdInPartner">0</b> PURE</p><button id="partnerCheckBtn" onclick="checkPartnerHold()">CHECK HOLD 1M</button></div>
+<div id="partnerForm" style="display:none"><div class="card" style="border-color:#00C853 !important"><b>Partnership Application Form</b><label>Channel / Page Name</label><input type="text" id="pName" placeholder="Your Channel Name"><label>Telegram Channel Link</label><input type="text" id="pTelegram" placeholder="https://t.me/..."><label>X Account Link</label><input type="text" id="pX" placeholder="https://x.com/..."><label>Facebook Page Link</label><input type="text" id="pFB" placeholder="https://facebook.com/..."><label>Instagram Page Link</label><input type="text" id="pInsta" placeholder="https://instagram.com/..."><label>Total Followers (All Social Media)</label><input type="number" id="pFollowers" placeholder="Ex: 1000"><label>Wallet Address</label><input type="text" id="pWallet" placeholder="Your TON Wallet" readonly><button onclick="submitPartnerForm()">SUBMIT APPLICATION</button><p id="partnerMsg" style="font-size:12px;color:#00C853;margin-top:8px"></p></div></div>
 <div id="partnerLocked" style="display:none"><div class="card"><b>Need 1M PURE Hold To Apply</b><br><span style="font-size:13px;color:#ccc">Buy 1M PURE on DeDust and Hold in Wallet</span><button onclick="window.open('https://dedust.io/swap/TON/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')" style="background:#00C853;color:#fff">BUY 1M PURE</button></div></div>
 <div class="card ad-card" style="border-color:#888 !important;opacity:0.7"><b>✅ Task Ad - Complete Task</b><br><span style="font-size:13px;color:#ccc">Complete the full task to continue</span><p style="font-size:12px;color:#888;margin-top:6px">Support the app by completing the task.</p><button disabled style="background:#333;color:#888">⏳ COMING SOON</button></div>
 </div>
@@ -237,15 +237,37 @@ async function buyVIP(level){
   }catch(e){ alert('Payment Cancelled / Failed. Try Again.'); }
 }
 function getRefLink(){ if(!USER_ID) return 'https://t.me/pureaitoken_bot'; return 'https://t.me/pureaitoken_bot?start=' + USER_ID; }
-function copyRef(){ navigator.clipboard.writeText(getRefLink()); alert('Referral Link Copied!'); }
-function updateRefUI(){ document.getElementById('userInfo').innerText = USER_ID ? 'ID: ' + USER_ID : 'Open via Telegram Bot - Balance will not load on direct link'; }
+function copyRef(){
+  let link = getRefLink();
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(link).then(()=>{ alert('Referral Link Copied!\n'+link); }).catch(()=>{ fallbackCopy(link); });
+  } else { fallbackCopy(link); }
+}
+function fallbackCopy(text){
+  let ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); alert('Referral Link Copied!\n'+text); }catch(e){ alert(text); }
+  document.body.removeChild(ta);
+}
+function updateRefUI(){
+  let ui = document.getElementById('userInfo');
+  if(ui) ui.innerText = USER_ID ? 'ID: ' + USER_ID : 'Open via Telegram Bot - Balance will not load on direct link';
+  let refEl = document.getElementById('refLink');
+  if(refEl){ refEl.innerText = getRefLink(); refEl.style.display='block'; refEl.style.color='#fff'; }
+}
+function forceShowRefLink(){
+  let refEl = document.getElementById('refLink');
+  if(refEl){ refEl.innerText = getRefLink(); refEl.style.display='block'; refEl.style.color='#fff'; }
+}
 updateRefUI();
+forceShowRefLink();
+setTimeout(forceShowRefLink, 1000);
+setTimeout(forceShowRefLink, 3000);
 async function loadBalance(){
   if(!USER_ID) return;
   try{
     let res = await fetch(API_URL + '/api/balance?userId=' + USER_ID);
     let data = await res.json();
-    if(data && typeof data.balance !== 'undefined'){ balance = data.balance; updateBalance(); if(data.vip){ currentVIP = data.vip; vipExpiry = data.vipExpiry || vipExpiry; renderVIP(); } if(typeof data.referrals !== 'undefined') document.getElementById('refCount').innerText = data.referrals; }
+    if(data && typeof data.balance !== 'undefined'){ balance = data.balance; updateBalance(); if(data.vip){ currentVIP = data.vip; vipExpiry = data.vipExpiry || vipExpiry; renderVIP(); } if(typeof data.referrals !== 'undefined') document.getElementById('refCount').innerText = data.referrals; forceShowRefLink(); }
   }catch(e){}
 }
 async function loadTotalMiners(){
@@ -293,7 +315,7 @@ function showPage(p){
   ['vip','referral','tasks','wallet'].forEach(x=>{ document.getElementById('page-'+x).classList.toggle('active', x===p); });
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   document.getElementById('nav-'+p).classList.add('active');
-  if(p==='wallet' || p==='referral') loadBalance();
+  if(p==='wallet' || p==='referral'){ loadBalance(); forceShowRefLink(); }
   if(p==='vip') renderVIP();
   if(p==='mining' && walletAddress) loadHoldBalance();
   if(p==='tasks'){ updateHoldClaimBtn(); if(walletAddress) loadHoldBalance(); }
