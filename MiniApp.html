@@ -182,7 +182,7 @@ function submitPartnerForm(){
   let insta = document.getElementById('pInsta').value;
   let followers = document.getElementById('pFollowers').value;
   if(!name || !tg || !x || !fb || !insta || !followers){ alert('Fill All Fields!'); return; }
-  if(parseInt(followers) < 3000){ alert('Need Total 3000 Followers!'); return; }
+  if(parseInt(followers) < 1000){ alert('Need Total 1000 Followers!'); return; }
   document.getElementById('partnerMsg').innerText = 'Application Submitted! Admin will review within 24 Hours.';
   alert('Partnership Application Submitted!');
 }
