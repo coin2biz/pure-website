@@ -387,6 +387,10 @@ async function toggleWallet(){
 }
 function copyWallet(){ if(walletAddress && navigator.clipboard){ navigator.clipboard.writeText(walletAddress).then(()=>alert('Wallet Copied!')); } }
 loadBalance(); loadReferral(); updateTimer();
+function watchAd(){
+  const Ad = window.Adsgram.init({ blockId: "64611" });
+  Ad.show().then(()=>{ alert("Ad paathita! +10 PURE"); });
+}
 </script>
 </body>
 </html>
