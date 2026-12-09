@@ -387,10 +387,20 @@ async function toggleWallet(){
 }
 function copyWallet(){ if(walletAddress && navigator.clipboard){ navigator.clipboard.writeText(walletAddress).then(()=>alert('Wallet Copied!')); } }
 loadBalance(); loadReferral(); updateTimer();
-function watchAd(){
+  function watchAd(){
+  const today = new Date().toDateString();
+  let adDate = localStorage.getItem('pure_ad_date');
+  let adCount = parseInt(localStorage.getItem('pure_ad_count') || '0');
+  if(adDate !== today){ adDate = today; adCount = 0; }
+  if(adCount >= 15){ alert("Daily limit reached! Tomorrow try pannu - Max 10 Ads / Day"); return; }
   const Ad = window.Adsgram.init({ blockId: "64611" });
-  Ad.show().then(()=>{ alert("Ad paathita! +10 PURE"); });
-}
+  Ad.show().then(()=>{
+    adCount++;
+    localStorage.setItem('pure_ad_date', today);
+    localStorage.setItem('pure_ad_count', adCount);
+    alert("Ad paathita! +10 PURE ("+adCount+"/10 today)");
+  });
+  }
 </script>
 </body>
 </html>
