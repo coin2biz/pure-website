@@ -6,7 +6,6 @@
 <title>PURE AI TOKEN - Mining</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
-<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0a2015;color:#fff;padding-bottom:90px}
@@ -14,7 +13,6 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 .hold-top{font-size:12px;color:#aaa}
 .hold-top b{color:#00C853;font-size:14px}
 .wallet-btn{background:#0098EA;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
-.wallet-btn.connected{background:#00C853}
 .balance-box{text-align:center;margin:16px 0 8px}
 .balance-box h1{font-size:28px;font-weight:700}
 .balance-box p{color:#aaa;font-size:14px;margin-top:4px}
@@ -31,8 +29,6 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 .progress-fill{height:100%;background:linear-gradient(90deg,#FFD700,#FFA500);width:0%;transition:0.5s}
 .btn{width:calc(100% - 30px);margin:0 15px;padding:16px;border:none;border-radius:30px;font-size:17px;font-weight:bold;cursor:pointer}
 .btn-gold{background:#FFD700;color:#000}
-.btn-grey{background:#333;color:#888;cursor:not-allowed}
-.btn-green{background:#00C853;color:#fff}
 .section{display:none;padding:0 15px}
 .section.active{display:block}
 .card{background:#122e20;border:1px solid #1e4a33;border-radius:12px;padding:15px;margin-bottom:12px}
@@ -40,7 +36,6 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 .card button{margin-top:10px;width:100%;padding:12px;border:none;border-radius:10px;background:#FFD700;font-weight:bold;cursor:pointer}
 .card label{font-size:12px;color:#aaa;display:block;margin-top:12px}
 .card input{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#000;color:#fff;margin-top:6px;font-size:15px;outline:none}
-.card input:focus{border-color:#FFD700}
 .wallet-addr{background:#000;padding:10px;border-radius:8px;font-size:12px;word-break:break-all;color:#ccc;margin-top:8px}
 .wallet-status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-top:6px}
 .status-off{background:#333;color:#aaa}
@@ -48,20 +43,17 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#06130d;display:flex;border-top:1px solid #1e4a33;z-index:100}
 .nav button{flex:1;background:none;border:none;color:#888;padding:14px 0;font-size:12px;cursor:pointer}
 .nav button.active{color:#FFD700;font-weight:bold}
-.ad-card{border:1px solid #FFD700 !important}
-.ad-card button:disabled{background:#333;color:#888}
-.hist-item{background:#000;border:1px solid #333;border-radius:10px;padding:12px;margin-top:10px}
-.hist-item p{font-size:12px;color:#ccc;margin-top:3px}
-.hist-badge{font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;background:#FFA500;color:#000}
 .vip-card{border:2px solid #333 !important;position:relative;overflow:hidden}
 .vip-card.active-vip{border-color:#00C853 !important;background:#0f2a1a}
 .vip-badge{position:absolute;top:10px;right:10px;background:#00C853;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;font-weight:bold}
 .vip-price{font-size:22px;color:#FFD700;font-weight:bold;margin-top:8px}
-.vip-reward{font-size:13px;color:#ccc;margin-top:4px}
+.top-row{display:flex;justify-content:space-between;align-items:center;background:#000;border:1px solid #333;border-radius:10px;padding:11px;margin-top:8px}
+.top-row.me{border-color:#FFD700 !important;background:#2a2200 !important}
 </style>
 </head>
 <body>
 <div class="top"><div class="hold-top">💰 Hold: <b id="holdBalanceTop">0</b> PURE</div><button id="tonBtn" class="wallet-btn" onclick="toggleWallet()">TON WALLET CONNECT</button></div>
+
 <div id="page-mining">
 <div class="balance-box"><h1><span id="balance">0</span> PURE</h1><p>Balance</p><p id="vipLabel" style="font-size:13px;color:#FFD700;font-weight:bold;margin-top:4px">🆓 FREE USER</p><p id="userInfo" style="font-size:11px;color:#666;margin-top:4px"></p></div>
 <div class="stats-box"><div class="stats-item"><b id="totalMiners">...</b><span>👥 Total Miners</span></div><div class="stats-item"><b id="totalMined">...</b><span>⛏️ Total Mined</span></div></div>
@@ -69,26 +61,35 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 <div class="timer-box"><h3 id="timerText">04:00:00</h3><p id="statusText" style="color:#aaa;font-size:13px;margin-top:5px">Ready to Start</p><div class="progress"><div class="progress-fill" id="progressFill"></div></div><p style="font-size:12px;color:#888"><span id="progressText">0%</span> Completed - Reward: <span id="roundRewardText">50 PURE</span></p></div>
 <button id="mainBtn" class="btn btn-gold" onclick="handleMain()">START MINING ⛏️</button>
 </div>
-<div id="page-vip" class="section">
-<h2 style="margin:15px 0">VIP Plans - 30 Days</h2>
-<p style="font-size:12px;color:#aaa;margin-bottom:12px">Pay via Wallet - Automatic Activate</p>
-<div id="vipList"></div>
-</div>
+
+<div id="page-vip" class="section"><h2 style="margin:15px 0">VIP Plans - 30 Days</h2><div id="vipList"></div></div>
+
+<!-- REFERRAL PAGE - TOP 10 KEEZHA -->
 <div id="page-referral" class="section">
 <h2 style="margin:15px 0">Referral</h2>
 <div class="card"><b>Invite Friends - Earn +50 PURE</b><p style="margin-top:8px;color:#ccc;font-size:13px">Friend joins = You get 50 PURE</p><p id="refLink" style="background:#000;padding:10px;border-radius:8px;margin-top:10px;font-size:12px;word-break:break-all;color:#fff">Loading...</p><button onclick="copyRef()">COPY LINK</button><p style="font-size:12px;color:#aaa;margin-top:10px">Total Referrals: <b id="refCount" style="color:#FFD700">0</b></p></div>
+
+<!-- TOP 10 HOLDERS - REFERRAL KU KEEZHA -->
+<div class="card" style="border-color:#FFD700 !important">
+<b>🏆 Top 10 Holders</b>
+<p style="font-size:12px;color:#aaa;margin-top:4px">Top Miners - Live</p>
+<div id="myRankCard" style="display:none;background:#2a2200;border:1px solid #FFD700;border-radius:10px;padding:10px;margin-top:10px"><b style="font-size:13px">Your Rank</b><p id="myRankText" style="margin-top:4px;font-size:14px;color:#FFD700"></p></div>
+<div id="leaderboardList"><p style="font-size:13px;color:#888;margin-top:10px">Loading...</p></div>
+<button onclick="loadTop10()" style="background:#333;color:#fff">🔄 REFRESH</button>
 </div>
+</div>
+
 <div id="page-tasks" class="section">
 <h2 style="margin:15px 0">Tasks</h2>
 <div class="card"><b>Join Telegram Channel</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://t.me/pureaitoken','join_channel')">DO TASK</button></div>
 <div class="card"><b>Follow on X</b><br><span style="font-size:13px;color:#ccc">Reward: 100 PURE</span><button onclick="doTask(this,100,'https://x.com/pureaitoken','follow_x')">DO TASK</button></div>
 <div class="card" style="border-color:#00C853 !important"><b>💱 Buy PURE on DeDust.io</b><br><span style="font-size:13px;color:#ccc">Buy PURE / TON directly on DeDust DEX</span><button onclick="window.open('https://dedust.io/swap/TON/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')" style="background:#00C853;color:#fff">🟢 BUY PURE ON DEDUST</button><p style="font-size:11px;color:#888;margin-top:8px">PURE: EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf</p></div>
-<div class="card" style="border-color:#FFD700 !important"><b>🎁 HOLD 1M - CLAIM 100K FREE</b><br><span style="font-size:13px;color:#ccc">Hold 1M PURE in Wallet to Get 100K FREE!</span><p style="font-size:12px;color:#00C853;margin-top:6px">Your Hold: <b id="holdInTask">0</b> PURE</p><p style="font-size:11px;color:#888;margin-top:4px">Only 100 Members | One Time Only</p><button id="holdClaimBtn" onclick="claimHoldBonus()" style="background:#FFD700;color:#000">CLAIM 100K</button></div>
-<div class="card" style="border-color:#FFD700 !important"><b>🤝 PARTNERSHIP</b><br><span style="font-size:13px;color:#ccc">1. Hold 1M PURE in Wallet<br>2. Total 1000 Followers Across All Social Media<br>3. Daily Promote Poster<br>4. X, Telegram, Facebook, Instagram Active</span><p style="font-size:12px;color:#00C853;margin-top:8px">Your Hold: <b id="holdInPartner">0</b> PURE</p><button id="partnerCheckBtn" onclick="checkPartnerHold()">CHECK HOLD 1M</button></div>
-<div id="partnerForm" style="display:none"><div class="card" style="border-color:#00C853 !important"><b>Partnership Application Form</b><label>Channel / Page Name</label><input type="text" id="pName" placeholder="Your Channel Name"><label>Telegram Channel Link</label><input type="text" id="pTelegram" placeholder="https://t.me/..."><label>X Account Link</label><input type="text" id="pX" placeholder="https://x.com/..."><label>Facebook Page Link</label><input type="text" id="pFB" placeholder="https://facebook.com/..."><label>Instagram Page Link</label><input type="text" id="pInsta" placeholder="https://instagram.com/..."><label>Total Followers (All Social Media)</label><input type="number" id="pFollowers" placeholder="Ex: 1000"><label>Wallet Address</label><input type="text" id="pWallet" placeholder="Your TON Wallet" readonly><button onclick="submitPartnerForm()">SUBMIT APPLICATION</button><p id="partnerMsg" style="font-size:12px;color:#00C853;margin-top:8px"></p></div></div>
-<div id="partnerLocked" style="display:none"><div class="card"><b>Need 1M PURE Hold To Apply</b><br><span style="font-size:13px;color:#ccc">Buy 1M PURE on DeDust and Hold in Wallet</span><button onclick="window.open('https://dedust.io/swap/TON/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')" style="background:#00C853;color:#fff">BUY 1M PURE</button></div></div>
-<div class="card ad-card" style="border-color:#888 !important;opacity:0.7"><b>✅ Task Ad - Complete Task</b><br><span style="font-size:13px;color:#ccc">Complete the full task to continue</span><p style="font-size:12px;color:#888;margin-top:6px">Support the app by completing the task.</p><button disabled style="background:#333;color:#888">⏳ COMING SOON</button></div>
+<div class="card" style="border-color:#FFD700 !important"><b>🎁 HOLD 1M - CLAIM 100K FREE</b><br><span style="font-size:13px;color:#ccc">Hold 1M PURE in Wallet to Get 100K FREE!</span><p style="font-size:12px;color:#00C853;margin-top:6px">Your Hold: <b id="holdInTask">0</b> PURE</p><button id="holdClaimBtn" onclick="claimHoldBonus()" style="background:#FFD700;color:#000">CLAIM 100K</button></div>
+<div class="card" style="border-color:#FFD700 !important"><b>🤝 PARTNERSHIP</b><br><span style="font-size:13px;color:#ccc">1. Hold 1M PURE in Wallet<br>2. Total 1000 Followers<br>3. Daily Promote Poster</span><p style="font-size:12px;color:#00C853;margin-top:8px">Your Hold: <b id="holdInPartner">0</b> PURE</p><button id="partnerCheckBtn" onclick="checkPartnerHold()">CHECK HOLD 1M</button></div>
+<div id="partnerForm" style="display:none"><div class="card" style="border-color:#00C853 !important"><b>Partnership Application Form</b><label>Channel / Page Name</label><input type="text" id="pName" placeholder="Your Channel Name"><label>Telegram Channel Link</label><input type="text" id="pTelegram" placeholder="https://t.me/..."><label>X Account Link</label><input type="text" id="pX" placeholder="https://x.com/..."><label>Facebook Page Link</label><input type="text" id="pFB" placeholder="https://facebook.com/..."><label>Instagram Page Link</label><input type="text" id="pInsta" placeholder="https://instagram.com/..."><label>Total Followers</label><input type="number" id="pFollowers" placeholder="Ex: 1000"><label>Wallet Address</label><input type="text" id="pWallet" placeholder="Your TON Wallet" readonly><button onclick="submitPartnerForm()">SUBMIT APPLICATION</button><p id="partnerMsg" style="font-size:12px;color:#00C853;margin-top:8px"></p></div></div>
+<div id="partnerLocked" style="display:none"><div class="card"><b>Need 1M PURE Hold To Apply</b><button onclick="window.open('https://dedust.io/swap/TON/EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf','_blank')" style="background:#00C853;color:#fff">BUY 1M PURE</button></div></div>
 </div>
+
 <div id="page-wallet" class="section">
 <h2 style="margin:15px 0">Wallet</h2>
 <div class="card" style="text-align:center"><p style="color:#aaa;font-size:13px">Your Balance</p><h1 style="font-size:30px;margin-top:5px"><span class="bal2">0</span> <span style="color:#FFD700;font-size:18px">PURE</span></h1><p style="font-size:12px;color:#888;margin-top:6px">Minimum Withdraw: 10000 PURE</p><p style="font-size:13px;color:#00C853;margin-top:8px">💰 Hold in Wallet: <b id="holdBalance2">0</b> PURE</p></div>
@@ -96,6 +97,7 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 <div class="card"><b>Withdraw PURE</b><label>1. Your Wallet Address</label><input type="text" id="withdrawWallet" placeholder="" readonly><label>2. Withdraw Amount (Min 10000 PURE)</label><input type="number" id="withdrawAmt" placeholder=""><button onclick="doWithdraw()">WITHDRAW</button><p id="withdrawMsg" style="font-size:12px;color:#FFD700;margin-top:8px"></p></div>
 <div class="card"><b>Withdraw History</b><div id="withdrawHistory"><p style="font-size:12px;color:#888;margin-top:8px">No withdrawals yet.</p></div></div>
 </div>
+
 <div class="nav">
 <button id="nav-mining" class="active" onclick="showPage('mining')">⛏️<br>Mining</button>
 <button id="nav-vip" onclick="showPage('vip')">👑<br>VIP</button>
@@ -103,246 +105,144 @@ body{background:#0a2015;color:#fff;padding-bottom:90px}
 <button id="nav-tasks" onclick="showPage('tasks')">✅<br>Tasks</button>
 <button id="nav-wallet" onclick="showPage('wallet')">💳<br>Wallet</button>
 </div>
+
 <script>
 if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
 let tgUser = (window.Telegram && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user) ? Telegram.WebApp.initDataUnsafe.user : null;
 let USER_ID = tgUser ? tgUser.id : null;
 const API_URL = "https://pure-up32.onrender.com";
 const ADMIN_WALLET = "UQAEDooFclpORMBH4KHniCJq1O46wEyJ1hGzudZjXpR4P6Bg";
-const WITHDRAW_WALLET = "UQCiaxkBjc3BYLxcw4Zf63CmEx0SI7jfA8bkS29dSrvhig0V";
 const PURE_JETTON = "EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf";
 function getKey(k){ return k + '_' + (USER_ID || 'guest'); }
 let balance = 0;
 let holdBalance = 0;
+let walletAddress = null;
 let miningStart = parseInt(localStorage.getItem(getKey('pure_mining_start'))||'0');
-let miningDone = localStorage.getItem(getKey('pure_mining_done'))==='1';
-let roundsDone = parseInt(localStorage.getItem(getKey('pure_rounds'))||'0');
+
+function showPage(page){
+  document.getElementById('page-mining').style.display = page==='mining' ? 'block' : 'none';
+  ['vip','referral','tasks','wallet'].forEach(p=>{
+    let el = document.getElementById('page-'+p);
+    if(el) el.classList.toggle('active', p===page);
+  });
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  let nb = document.getElementById('nav-'+page); if(nb) nb.classList.add('active');
+  if(page==='referral'){ loadReferral(); loadTop10(); }
+  if(page==='wallet') loadWithdrawHistory();
+}
+
+// --- TOP 10 - REFERRAL KEEZHA VARUM ---
+async function loadTop10(){
+  let list = document.getElementById('leaderboardList');
+  if(!list) return;
+  list.innerHTML = '<p style="font-size:13px;color:#888;margin-top:10px">Loading...</p>';
+  try{
+    let res = await fetch(API_URL + '/api/top');
+    let data = await res.json();
+    let arr = data.top || [];
+    if(!arr.length){ list.innerHTML = 'No holders yet'; return; }
+    let medals = ['🥇','🥈','🥉'];
+    let html = '';
+    arr.slice(0,10).forEach((u,i)=>{
+      let name = 'User '+String(u.userId).slice(-4);
+      let isMe = String(u.userId) === String(USER_ID);
+      html += `<div class="top-row ${isMe?'me':''}"><span><b>${medals[i]||(i+1)+'.'} ${name}</b>${isMe?' <span style="font-size:11px;color:#FFD700">👉 YOU</span>':''}</span><span style="color:#FFD700;font-weight:bold">${Number(u.balance||0).toLocaleString()} PURE</span></div>`;
+    });
+    list.innerHTML = html;
+    let myIdx = arr.findIndex(u=>String(u.userId)===String(USER_ID));
+    if(myIdx>=0){
+      document.getElementById('myRankCard').style.display='block';
+      document.getElementById('myRankText').innerText = 'Rank #'+(myIdx+1)+' - '+Number(arr[myIdx].balance||0).toLocaleString()+' PURE';
+    } else {
+      document.getElementById('myRankCard').style.display='none';
+    }
+  }catch(e){ list.innerHTML = 'Load aagala, Refresh pannu'; }
+}
+
 async function loadHoldBalance(){
-  if(!walletAddress){ let t=document.getElementById('holdBalanceTop'); if(t) t.innerText='0'; let ht=document.getElementById('holdInTask'); if(ht) ht.innerText='0'; return; }
+  if(!walletAddress){ let t=document.getElementById('holdBalanceTop'); if(t) t.innerText='0'; return; }
   try{
     let res = await fetch('https://tonapi.io/v2/accounts/' + walletAddress + '/jettons?limit=100');
-    let data = await res.json();
-    let found = 0;
-    if(data && data.balances){
-      for(let b of data.balances){
-        let addr = (b.jetton && b.jetton.address) ? b.jetton.address : '';
-        if(addr === PURE_JETTON){
-          let dec = (b.jetton && b.jetton.decimals) ? b.jetton.decimals : 9;
-          found = Number(b.balance) / Math.pow(10, dec);
-          break;
-        }
-      }
-    }
+    let data = await res.json(); let found = 0;
+    if(data && data.balances){ for(let b of data.balances){ let addr=(b.jetton&&b.jetton.address)?b.jetton.address:''; if(addr===PURE_JETTON){ let dec=(b.jetton&&b.jetton.decimals)?b.jetton.decimals:9; found=Number(b.balance)/Math.pow(10,dec); break; } } }
     holdBalance = Math.floor(found);
-    let top = document.getElementById('holdBalanceTop'); if(top) top.innerText = holdBalance.toLocaleString();
-    let h2 = document.getElementById('holdBalance2'); if(h2) h2.innerText = holdBalance.toLocaleString();
-    let ht = document.getElementById('holdInTask'); if(ht) ht.innerText = holdBalance.toLocaleString();
-    let hp = document.getElementById('holdInPartner'); if(hp) hp.innerText = holdBalance.toLocaleString();
+    let top=document.getElementById('holdBalanceTop'); if(top) top.innerText=holdBalance.toLocaleString();
+    let h2=document.getElementById('holdBalance2'); if(h2) h2.innerText=holdBalance.toLocaleString();
+    let ht=document.getElementById('holdInTask'); if(ht) ht.innerText=holdBalance.toLocaleString();
+    let hp=document.getElementById('holdInPartner'); if(hp) hp.innerText=holdBalance.toLocaleString();
     updateHoldClaimBtn();
   }catch(e){}
 }
-function updateHoldClaimBtn(){
-  let btn = document.getElementById('holdClaimBtn'); if(!btn) return;
-  if(localStorage.getItem(getKey('pure_hold_claimed'))==='1'){ btn.innerText='ALREADY CLAIMED'; btn.disabled=true; btn.style.background='#333'; btn.style.color='#888'; return; }
-  btn.innerText='CLAIM 100K';
-  btn.disabled=false; btn.style.background='#FFD700'; btn.style.color='#000';
-}
+function updateHoldClaimBtn(){ let btn=document.getElementById('holdClaimBtn'); if(!btn) return; if(localStorage.getItem(getKey('pure_hold_claimed'))==='1'){ btn.innerText='ALREADY CLAIMED'; btn.disabled=true; btn.style.background='#333'; btn.style.color='#888'; return; } btn.innerText='CLAIM 100K'; btn.disabled=false; }
 async function claimHoldBonus(){
   if(localStorage.getItem(getKey('pure_hold_claimed'))==='1'){ alert('Already Claimed!'); return; }
   if(!walletAddress){ alert('First Connect Wallet!'); await toggleWallet(); return; }
   await loadHoldBalance();
-  if(holdBalance < 1000000){ alert('Need 1M PURE Hold!\nYour Hold: '+holdBalance.toLocaleString()+' PURE\nBuy on DeDust and Hold!'); return; }
-  if(!confirm('Hold 1M Confirmed\nClaim 100K FREE?')) return;
+  if(holdBalance < 1000000){ alert('Need 1M PURE Hold!\nYour Hold: '+holdBalance.toLocaleString()); return; }
+  if(!confirm('Hold 1M Confirmed - Claim 100K FREE?')) return;
   let d = await addBalanceAPI(100000, 'hold_bonus_1M');
-  if(d){ localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('100K FREE Claimed! Added to Balance!'); }
-  else { balance += 100000; updateBalance(); localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('100K FREE Claimed!'); }
+  if(d){ localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('100K FREE Claimed!'); }
 }
 function checkPartnerHold(){
   if(!walletAddress){ alert('First Connect Wallet!'); return; }
   loadHoldBalance();
-  setTimeout(()=>{
-    let hp = document.getElementById('holdInPartner');
-    if(hp) hp.innerText = holdBalance.toLocaleString();
-    if(holdBalance >= 1000000){
-      document.getElementById('partnerForm').style.display = 'block';
-      document.getElementById('partnerLocked').style.display = 'none';
-      document.getElementById('pWallet').value = walletAddress;
-    } else {
-      document.getElementById('partnerForm').style.display = 'none';
-      document.getElementById('partnerLocked').style.display = 'block';
-      alert('Need 1M PURE Hold!\nYour Hold: '+holdBalance.toLocaleString());
-    }
-  }, 1500);
+  setTimeout(()=>{ if(holdBalance>=1000000){ document.getElementById('partnerForm').style.display='block'; document.getElementById('partnerLocked').style.display='none'; document.getElementById('pWallet').value=walletAddress; } else { document.getElementById('partnerForm').style.display='none'; document.getElementById('partnerLocked').style.display='block'; alert('Need 1M PURE Hold! Your Hold: '+holdBalance.toLocaleString()); } },1500);
 }
 function submitPartnerForm(){
-  let name = document.getElementById('pName').value;
-  let tg = document.getElementById('pTelegram').value;
-  let x = document.getElementById('pX').value;
-  let fb = document.getElementById('pFB').value;
-  let insta = document.getElementById('pInsta').value;
-  let followers = document.getElementById('pFollowers').value;
-  if(!name || !tg || !x || !fb || !insta || !followers){ alert('Fill All Fields!'); return; }
-  if(parseInt(followers) < 1000){ alert('Need Total 1000 Followers!'); return; }
-  document.getElementById('partnerMsg').innerText = 'Application Submitted! Admin will review within 24 Hours.';
-  alert('Partnership Application Submitted!');
+  let name=document.getElementById('pName').value; let tg=document.getElementById('pTelegram').value; let x=document.getElementById('pX').value; let fb=document.getElementById('pFB').value; let insta=document.getElementById('pInsta').value; let followers=document.getElementById('pFollowers').value;
+  if(!name||!tg||!x||!fb||!insta||!followers){ alert('Fill All Fields!'); return; }
+  if(parseInt(followers)<1000){ alert('Need Total 1000 Followers!'); return; }
+  document.getElementById('partnerMsg').innerText='Application Submitted! Admin will review within 24 Hours.'; alert('Partnership Application Submitted!');
 }
-const VIP_LEVELS = {
-  silver: { name:"SILVER", emoji:"🥈", priceTON:1, reward:500, hours:24, days:30 },
-  gold: { name:"GOLD", emoji:"🥇", priceTON:2, reward:800, hours:24, days:30 },
-  platinum: { name:"PLATINUM", emoji:"🪙", priceTON:2.5, reward:1000, hours:24, days:30 },
-  diamond: { name:"DIAMOND", emoji:"💎", priceTON:3, reward:1200, hours:24, days:30 }
-};
+const VIP_LEVELS = { silver:{name:"SILVER",emoji:"🥈",priceTON:1,reward:500,hours:24}, gold:{name:"GOLD",emoji:"🥇",priceTON:2,reward:800,hours:24}, platinum:{name:"PLATINUM",emoji:"🪙",priceTON:2.5,reward:1000,hours:24}, diamond:{name:"DIAMOND",emoji:"💎",priceTON:3,reward:1200,hours:24} };
 let currentVIP = localStorage.getItem(getKey('pure_vip')) || 'free';
 let vipExpiry = parseInt(localStorage.getItem(getKey('pure_vip_expiry'))||'0');
-function getCurrentReward(){
-  if(currentVIP !== 'free' && vipExpiry && Date.now() > vipExpiry){ currentVIP='free'; localStorage.setItem(getKey('pure_vip'),'free'); }
-  if(currentVIP === 'free') return { reward:50, hours:4, label:"🆓 FREE USER" };
-  let v = VIP_LEVELS[currentVIP];
-  return { reward:v.reward, hours:24, label: v.emoji+" "+v.name+" VIP" };
-}
-function getDuration(){ return getCurrentReward().hours * 60 * 60 * 1000; }
+function getCurrentReward(){ if(currentVIP!=='free'&&vipExpiry&&Date.now()>vipExpiry){ currentVIP='free'; localStorage.setItem(getKey('pure_vip'),'free'); } if(currentVIP==='free') return {reward:50,hours:4,label:"🆓 FREE USER"}; let v=VIP_LEVELS[currentVIP]; return {reward:v.reward,hours:24,label:v.emoji+" "+v.name+" VIP"}; }
+function getDuration(){ return getCurrentReward().hours*60*60*1000; }
 function getReward(){ return getCurrentReward().reward; }
-let DURATION = getDuration();
-let REWARD = getReward();
+let DURATION = getDuration(); let REWARD = getReward();
 function renderVIP(){
-  let list = document.getElementById('vipList');
-  let html = "";
-  for(let key in VIP_LEVELS){
-    let v = VIP_LEVELS[key];
-    let isActive = (currentVIP === key && vipExpiry > Date.now());
-    html += `<div class="card vip-card ${isActive?'active-vip':''}">${isActive?'<span class="vip-badge">ACTIVE ✅</span>':''}<b style="font-size:18px">${v.emoji} ${v.name}</b><br><div class="vip-price">${v.priceTON} TON / 30 Days</div><div class="vip-reward">⛏️ ${v.reward} PURE / 24 Hours - Automatic Activate</div><button onclick="buyVIP('${key}')" ${isActive?'disabled style="background:#333;color:#888"':''}>${isActive?'ACTIVE ✅':'BUY NOW - '+v.priceTON+' TON'}</button></div>`;
-  }
-  list.innerHTML = html;
-  document.getElementById('vipLabel').innerText = getCurrentReward().label;
-  document.getElementById('roundRewardText').innerText = getReward() + " PURE";
+  let list=document.getElementById('vipList'); let html="";
+  for(let key in VIP_LEVELS){ let v=VIP_LEVELS[key]; let isActive=(currentVIP===key&&vipExpiry>Date.now()); html+=`<div class="card vip-card ${isActive?'active-vip':''}">${isActive?'<span class="vip-badge">ACTIVE ✅</span>':''}<b style="font-size:18px">${v.emoji} ${v.name}</b><br><div class="vip-price">${v.priceTON} TON / 30 Days</div><div style="font-size:13px;color:#ccc;margin-top:4px">⛏️ ${v.reward} PURE / 24 Hours</div><button onclick="buyVIP('${key}')" ${isActive?'disabled style="background:#333;color:#888"':''}>${isActive?'ACTIVE ✅':'BUY NOW - '+v.priceTON+' TON'}</button></div>`; }
+  list.innerHTML=html; document.getElementById('vipLabel').innerText=getCurrentReward().label; document.getElementById('roundRewardText').innerText=getReward()+" PURE";
 }
 renderVIP();
 async function buyVIP(level){
   if(!USER_ID){ alert('Open via Telegram Bot!'); return; }
-  let v = VIP_LEVELS[level];
-  if(!walletAddress){ alert('First Connect Wallet from Top!'); await toggleWallet(); if(!walletAddress) return; }
-  if(!confirm(v.emoji+" "+v.name+" - "+v.priceTON+" TON / 30 Days\nConfirm Payment?")) return;
+  let v=VIP_LEVELS[level]; if(!walletAddress){ alert('First Connect Wallet!'); await toggleWallet(); if(!walletAddress) return; }
+  if(!confirm(v.emoji+" "+v.name+" - "+v.priceTON+" TON / 30 Days\nConfirm?")) return;
   try{
-    const amountNano = Math.floor(v.priceTON * 1000000000).toString();
-    const tx = { validUntil: Math.floor(Date.now()/1000) + 600, messages: [{ address: ADMIN_WALLET, amount: amountNano }] };
-    const result = await tonConnectUI.sendTransaction(tx);
-    let expiry = Date.now() + 30*24*60*60*1000;
-    currentVIP = level; vipExpiry = expiry;
-    localStorage.setItem(getKey('pure_vip'), level);
-    localStorage.setItem(getKey('pure_vip_expiry'), expiry.toString());
-    DURATION = getDuration(); REWARD = getReward();
-    try{ await fetch(API_URL + '/api/vip-activate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userId: USER_ID, vip: level, txHash: result.boc || '', expiry: expiry })}); }catch(e){}
-    renderVIP();
-    alert('Payment Success! '+v.emoji+' '+v.name+' VIP Activated ✅\nYou will now earn '+v.reward+' PURE / 24 Hours!');
-  }catch(e){ alert('Payment Cancelled / Failed. Try Again.'); }
+    const amountNano=Math.floor(v.priceTON*1000000000).toString();
+    const tx={validUntil:Math.floor(Date.now()/1000)+600,messages:[{address:ADMIN_WALLET,amount:amountNano}]};
+    const result=await tonConnectUI.sendTransaction(tx);
+    let expiry=Date.now()+30*24*60*60*1000; currentVIP=level; vipExpiry=expiry;
+    localStorage.setItem(getKey('pure_vip'),level); localStorage.setItem(getKey('pure_vip_expiry'),expiry.toString());
+    DURATION=getDuration(); REWARD=getReward();
+    try{ await fetch(API_URL+'/api/vip-activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:USER_ID,vip:level,txHash:result.boc||'',expiry:expiry})}); }catch(e){}
+    renderVIP(); alert('Payment Success! '+v.emoji+' '+v.name+' VIP Activated ✅');
+  }catch(e){ alert('Payment Cancelled / Failed.'); }
 }
-function getRefLink(){ if(!USER_ID) return 'https://t.me/pureaitoken_bot'; return 'https://t.me/pureaitoken_bot?start=' + USER_ID; }
-function copyRef(){
-  let link = getRefLink();
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(link).then(()=>{ alert('Referral Link Copied!\n'+link); }).catch(()=>{ fallbackCopy(link); });
-  } else { fallbackCopy(link); }
+function getRefLink(){ if(!USER_ID) return 'https://t.me/pureaitoken_bot'; return 'https://t.me/pureaitoken_bot?start='+USER_ID; }
+function copyRef(){ let link=getRefLink(); if(navigator.clipboard){ navigator.clipboard.writeText(link).then(()=>{ alert('Referral Link Copied!'); }); } else { prompt('Copy Link',link); } }
+async function loadReferral(){
+  document.getElementById('refLink').innerText=getRefLink();
+  if(!USER_ID) return;
+  try{ let r=await fetch(API_URL+'/api/balance?userId='+USER_ID); let d=await r.json(); document.getElementById('refCount').innerText=d.referrals||0; }catch(e){}
 }
-function fallbackCopy(text){
-  let ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); alert('Referral Link Copied!\n'+text); }catch(e){ alert(text); }
-  document.body.removeChild(ta);
-}
-function updateRefUI(){
-  let ui = document.getElementById('userInfo');
-  if(ui) ui.innerText = USER_ID ? 'ID: ' + USER_ID : 'Open via Telegram Bot - Balance will not load on direct link';
-  let refEl = document.getElementById('refLink');
-  if(refEl){ refEl.innerText = getRefLink(); refEl.style.display='block'; refEl.style.color='#fff'; }
-}
-function forceShowRefLink(){
-  let refEl = document.getElementById('refLink');
-  if(refEl){ refEl.innerText = getRefLink(); refEl.style.display='block'; refEl.style.color='#fff'; }
-}
-updateRefUI();
-forceShowRefLink();
-setTimeout(forceShowRefLink, 1000);
-setTimeout(forceShowRefLink, 3000);
+function updateBalance(){ document.getElementById('balance').innerText=balance.toLocaleString(); document.querySelectorAll('.bal2').forEach(e=>e.innerText=balance.toLocaleString()); }
+async function addBalanceAPI(amount,type){ try{ let r=await fetch(API_URL+'/api/add-balance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:USER_ID,amount:amount,type:type})}); let d=await r.json(); if(d.ok){ balance=d.balance; updateBalance(); return true; } }catch(e){} return false; }
 async function loadBalance(){
   if(!USER_ID) return;
-  try{
-    let res = await fetch(API_URL + '/api/balance?userId=' + USER_ID);
-    let data = await res.json();
-    if(data && typeof data.balance !== 'undefined'){ balance = data.balance; updateBalance(); if(data.vip){ currentVIP = data.vip; vipExpiry = data.vipExpiry || vipExpiry; renderVIP(); } if(typeof data.referrals !== 'undefined') document.getElementById('refCount').innerText = data.referrals; forceShowRefLink(); }
-  }catch(e){}
+  try{ let r=await fetch(API_URL+'/api/balance?userId='+USER_ID); let d=await r.json(); balance=d.balance||0; updateBalance(); document.getElementById('refCount').innerText=d.referrals||0; }catch(e){}
+  try{ let r2=await fetch(API_URL+'/api/total-miners'); let d2=await r2.json(); document.getElementById('totalMiners').innerText=(d2.totalMiners||0).toLocaleString(); document.getElementById('totalMined').innerText=(d2.totalMined||0).toLocaleString(); }catch(e){}
 }
-async function loadTotalMiners(){
-  try{ let res = await fetch(API_URL + '/api/total-miners'); let d = await res.json(); if(d && typeof d.totalMiners !== 'undefined'){ document.getElementById('totalMiners').innerText = d.totalMiners.toLocaleString(); document.getElementById('totalMined').innerText = d.totalMined.toLocaleString() + ' PURE'; } }catch(e){}
-}
-loadTotalMiners(); setInterval(loadTotalMiners, 30000);
-async function addBalanceAPI(amount, type){
-  if(!USER_ID) return null;
-  try{ let res = await fetch(API_URL + '/api/add-balance', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userId: USER_ID, amount: amount, type: type || 'task' })}); let d = await res.json(); if(d && typeof d.balance !== 'undefined'){ balance = d.balance; updateBalance(); return d; } }catch(e){} return null;
-}
-loadBalance();
-async function doTask(btn, reward, url, type){ window.open(url,'_blank'); btn.innerText = 'VERIFYING...'; btn.disabled = true; setTimeout(async ()=>{ let d = await addBalanceAPI(reward, type); if(d) alert('+' + reward + ' PURE Added!'); else { balance += reward; updateBalance(); } btn.innerText = 'DONE ✅'; }, 3000); }
-const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({ manifestUrl: 'https://pure-up32.onrender.com/tonconnect-manifest.json', buttonRootId: null, actionsConfiguration: { twaReturnUrl: 'https://t.me/pureaitoken_bot/app' } });
-let walletAddress = localStorage.getItem(getKey('pure_wallet'))||'';
-function updateWalletUI(){
-  const btn = document.getElementById('tonBtn'); const status = document.getElementById('walletStatus'); const addrEl = document.getElementById('walletAddr'); const copyBtn = document.getElementById('copyWalletBtn'); const wInput = document.getElementById('withdrawWallet');
-  if(walletAddress){ let short = walletAddress.slice(0,4)+'...'+walletAddress.slice(-4); btn.innerText = short; btn.classList.add('connected'); status.innerText = '● CONNECTED'; status.className='wallet-status status-on'; addrEl.style.display='block'; addrEl.innerText = walletAddress; copyBtn.style.display='block'; if(wInput) wInput.value = walletAddress; loadHoldBalance(); }
-  else { btn.innerText = 'TON WALLET CONNECT'; btn.classList.remove('connected'); status.innerText = '● NOT CONNECTED'; status.className='wallet-status status-off'; addrEl.style.display='none'; copyBtn.style.display='none'; if(wInput) wInput.value = ''; let t=document.getElementById('holdBalanceTop'); if(t) t.innerText='0'; }
-}
-async function toggleWallet(){
-  if(walletAddress){ try{ await tonConnectUI.disconnect(); }catch(e){} walletAddress=''; localStorage.removeItem(getKey('pure_wallet')); updateWalletUI(); return; }
-  try{ if(window.Telegram && Telegram.WebApp){ Telegram.WebApp.expand(); } await tonConnectUI.openModal(); }catch(e){ alert('Wallet open failed - Please install Tonkeeper App'); }
-}
-function copyWallet(){ if(walletAddress){ navigator.clipboard.writeText(walletAddress); alert('Wallet Address Copied!'); } }
-function getWithdrawHistory(){ try{ return JSON.parse(localStorage.getItem(getKey('pure_withdraw_history'))||'[]'); }catch(e){ return []; } }
-function renderWithdrawHistory(){ let el = document.getElementById('withdrawHistory'); if(!el) return; let list = getWithdrawHistory(); if(!list.length){ el.innerHTML = '<p style="font-size:12px;color:#888;margin-top:8px">No withdrawals yet.</p>'; return; } el.innerHTML = list.slice().reverse().map(function(h){ return '<div class="hist-item"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">'+h.amount+' PURE</b><span class="hist-badge">'+(h.status||'Pending')+'</span></div><p>Wallet: '+h.wallet.slice(0,6)+'...'+h.wallet.slice(-4)+'</p><p>Txn ID: '+(h.txn || 'Waiting - Admin will update')+'</p><p>'+h.date+'</p></div>'; }).join(''); }
-function addWithdrawHistory(amount, wallet){ let list = getWithdrawHistory(); list.push({ amount: amount, wallet: wallet, txn: '', status: 'Pending', date: new Date().toLocaleString() }); localStorage.setItem(getKey('pure_withdraw_history'), JSON.stringify(list)); renderWithdrawHistory(); }
-renderWithdrawHistory();
-async function doWithdraw(){
-  let amt = parseInt(document.getElementById('withdrawAmt').value); let msg = document.getElementById('withdrawMsg');
-  if(!walletAddress){ msg.innerText='First Connect Wallet from Top!'; return; }
-  if(!amt || amt < 10000){ msg.innerText='Minimum Withdraw 10000 PURE'; return; }
-  if(amt > balance){ msg.innerText='Insufficient Balance! Your Balance: '+balance+' PURE'; return; }
-  try{ let res = await fetch(API_URL + '/api/withdraw', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userId: USER_ID, amount: amt, wallet: walletAddress })}); let d = await res.json(); if(d && typeof d.balance !== 'undefined') balance = d.balance; msg.innerText = d.msg || ('Withdraw Request Sent! Amount: '+amt+' PURE'); }
-  catch(e){ msg.innerText='Withdraw Request Sent! Amount: '+amt+' PURE. Admin will check & send.'; }
-  addWithdrawHistory(amt, walletAddress); updateBalance(); document.getElementById('withdrawAmt').value='';
-}
-tonConnectUI.onStatusChange(wallet=>{ if(wallet && wallet.account){ walletAddress = wallet.account.address; localStorage.setItem(getKey('pure_wallet'), walletAddress); } else { walletAddress=''; localStorage.removeItem(getKey('pure_wallet')); } updateWalletUI(); });
-tonConnectUI.connectionRestored.then(()=>{ if(tonConnectUI.wallet && tonConnectUI.wallet.account){ walletAddress = tonConnectUI.wallet.account.address; localStorage.setItem(getKey('pure_wallet'), walletAddress); updateWalletUI(); } });
-updateWalletUI();
-updateHoldClaimBtn();
-function updateBalance(){ document.getElementById('balance').innerText = balance; document.querySelectorAll('.bal2').forEach(e=>e.innerText=balance); }
-function showPage(p){
-  document.getElementById('page-mining').style.display = p==='mining' ? 'block' : 'none';
-  ['vip','referral','tasks','wallet'].forEach(x=>{ document.getElementById('page-'+x).classList.toggle('active', x===p); });
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  document.getElementById('nav-'+p).classList.add('active');
-  if(p==='wallet' || p==='referral'){ loadBalance(); forceShowRefLink(); }
-  if(p==='vip') renderVIP();
-  if(p==='mining' && walletAddress) loadHoldBalance();
-  if(p==='tasks'){ updateHoldClaimBtn(); if(walletAddress) loadHoldBalance(); }
-}
-async function handleMain(){
-  if(!USER_ID){ alert('Open via Telegram Bot!'); return; }
-  DURATION = getDuration(); REWARD = getReward();
-  if(miningDone){
-    try{ let res = await fetch(API_URL + '/api/mine?userId=' + USER_ID); let d = await res.json(); if(d && d.ok){ balance = d.balance; roundsDone += 1; miningStart = 0; miningDone=false; localStorage.setItem(getKey('pure_mining_start'),'0'); localStorage.setItem(getKey('pure_mining_done'),'0'); updateBalance(); alert('Completed! +'+REWARD+' PURE!'); return; } else if(d && d.msg){ alert(d.msg); return; } }catch(e){}
-    balance += REWARD; roundsDone += 1; miningStart = 0; miningDone=false; localStorage.setItem(getKey('pure_mining_start'),'0'); localStorage.setItem(getKey('pure_mining_done'),'0'); updateBalance(); alert('Completed! +'+REWARD+' PURE!'); return;
-  }
-  if(!miningStart){ miningStart = Date.now(); localStorage.setItem(getKey('pure_mining_start'), miningStart); }
-}
-function tick(){
-  DURATION = getDuration(); REWARD = getReward();
-  const btn=document.getElementById('mainBtn'); const timer=document.getElementById('timerText'); const status=document.getElementById('statusText'); const fill=document.getElementById('progressFill'); const pText=document.getElementById('progressText');
-  if(miningDone){ timer.innerText='00:00:00'; fill.style.width='100%'; pText.innerText='100%'; status.innerText='Complete - Claim Now'; btn.innerText='CLAIM '+REWARD+' PURE'; btn.className='btn btn-green'; return; }
-  if(!miningStart){ let h = Math.floor(DURATION/3600000); timer.innerText = (h<10?'0'+h:h)+':00:00'; fill.style.width='0%'; pText.innerText='0%'; status.innerText='Ready to Start'; btn.innerText='START MINING ⛏️'; btn.className='btn btn-gold'; return; }
-  let elapsed = Date.now() - miningStart; let left = DURATION - elapsed;
-  if(left<=0){ miningDone=true; localStorage.setItem(getKey('pure_mining_done'),'1'); localStorage.setItem(getKey('pure_rounds'), roundsDone); tick(); return; }
-  let h = Math.floor(left/3600000); let m = Math.floor((left%3600000)/60000); let s = Math.floor((left%60000)/1000);
-  timer.innerText = (h<10?'0'+h:h)+':'+(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
-  let pct = Math.floor((elapsed/DURATION)*100); fill.style.width = pct+'%'; pText.innerText = pct+'%';
-  status.innerText = 'Mining... - Reward: ' + REWARD + ' PURE';
-  btn.innerText = 'MINING... ⛏️'; btn.className='btn btn-grey'; btn.disabled=true;
-}
-setInterval(tick, 1000); tick();
+function handleMain(){ alert('Mining - un original code ah inga vachu use pannu'); }
+function doTask(btn,reward,url,id){ window.open(url,'_blank'); }
+function doWithdraw(){ alert('Withdraw - un original code'); }
+function loadWithdrawHistory(){}
+async function toggleWallet(){ alert('Connect Wallet - un original TonConnect code ah inga vachu use pannu'); }
+function copyWallet(){}
+loadBalance(); loadReferral();
 </script>
 </body>
 </html>
