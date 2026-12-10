@@ -1198,8 +1198,10 @@
 const API2="https://pure-up32.onrender.com";
 const _f=window.fetch;
 window.fetch=function(u,o){
-  if(typeof u==="string" && u.includes("/api/") && !u.startsWith("http")){
-    u=API2+u;
+if(typeof u==="string" && u.includes("/api/")){
+  let path=u.slice(u.indexOf("/api/"));
+  u=API2+path;
+}
   }
   return _f(u,o);
 };
