@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1197,10 +1196,13 @@
   </script>
   <script>
 const API2="https://pure-up32.onrender.com";
-const UID2=window.Telegram?.WebApp?.initDataUnsafe?.user?.id||"6978164887";
-fetch(API2+"/api/balance?userId="+UID2).then(r=>r.json()).then(d=>{
-document.getElementById("bal").innerText=Number(d.balance).toFixed(4);
-});
+const _f=window.fetch;
+window.fetch=function(u,o){
+  if(typeof u==="string" && u.includes("/api/") && !u.startsWith("http")){
+    u=API2+u;
+  }
+  return _f(u,o);
+};
   </script>
 </body>
 </html>
