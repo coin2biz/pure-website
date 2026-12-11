@@ -1208,6 +1208,23 @@ if(typeof u==="string" && u.includes("/api/")){
     loadBal();
 loadHistory();
   </script>
+  <script>
+try{
+  let tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+  let u = tg.initDataUnsafe?.user;
+  let myId = u ? u.id : "Guest";
+  let name = u ? (u.first_name || "User") : "User";
+  ["uid","userId","user-id","telegramId","myId"].forEach(id=>{
+    let el = document.getElementById(id);
+    if(el) el.innerText = "ID: " + myId;
+  });
+  document.body.innerHTML = document.body.innerHTML.replace("ID: ...", "ID: " + myId);
+  let nameEl = document.getElementById("userName");
+  if(nameEl) nameEl.innerText = name;
+}catch(e){}
+  </script>
 </body>
 </html>
 
