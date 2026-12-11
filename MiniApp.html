@@ -1220,7 +1220,6 @@ try{
     let el = document.getElementById(id);
     if(el) el.innerText = "ID: " + myId;
   });
-  document.body.innerHTML = document.body.innerHTML.replace("ID: ...", "ID: " + myId);
   let nameEl = document.getElementById("userName");
   if(nameEl) nameEl.innerText = name;
 }catch(e){}
