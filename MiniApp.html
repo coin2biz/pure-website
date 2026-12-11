@@ -206,7 +206,7 @@ async function buyVIP(level){
 }
 function getRefLink(){ if(!USER_ID) return 'https://t.me/pureaitoken_bot'; return 'https://t.me/pureaitoken_bot?start=' + USER_ID; }
 function copyRef(){ navigator.clipboard.writeText(getRefLink()); alert('Referral Link Copied!'); }
-function updateRefUI(){ document.getElementById('userInfo').innerText = USER_ID ? 'ID: ' + USER_ID : 'Open via Telegram Bot - Balance will not load on direct link'; document.getElementById('refLink').innerText = getRefLink(); }
+function updateRefUI(){ document.getElementById('userNameTop').innerText = (Telegram.WebApp.initDataUnsafe?.user?.first_name || ''); document.getElementById('userInfo').innerText = USER_ID ? 'ID: ' + USER_ID : 'Open via Telegram Bot - Balance will not load on direct link'; document.getElementById('refLink').innerText = getRefLink(); }
 updateRefUI();
 async function loadBalance(){
   if(!USER_ID) return;
