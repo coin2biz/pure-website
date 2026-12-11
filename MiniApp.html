@@ -878,7 +878,7 @@
 
   <script>
     const API = "https://pure-up32.onrender.com";
-    const MIN_WITHDRAW = 100;
+    const MIN_WITHDRAW = 10000;
     const tg = window.Telegram?.WebApp;
 
     if (tg) {
@@ -899,11 +899,16 @@
     document.getElementById("userName").innerText = DISPLAY_NAME;
     document.getElementById("userId").innerText = USER_ID || "---";
 
-    let bal = 0;
-    let pending = 20.4536;
-    let connectedWallet = "";
-    let localHistory = [];
-    let toastTimer = null;
+   let bal = 0;
+let pending = 0;
+
+fetch(API + "/api/me?user_id=" + USER_ID)
+.then(r => r.json())
+.then(d => {
+  bal = d.balance || 0;
+  pending = d.pending || 0;
+  document.getElementById("bal").innerText = bal;
+});
 
     function showToast(message) {
       const toast = document.getElementById("toast");
