@@ -933,14 +933,6 @@ fetch(API + "/api/me?user_id=" + USER_ID)
       document.getElementById("pending").innerText = Number(pending || 0).toFixed(4);
     }
 
-    function tapBoost() {
-  fetch(API + "/api/tap?user_id=" + USER_ID, {method: "POST"})
-  .then(r => r.json())
-  .then(d => {
-    pending = d.pending;
-    update();
-  });
-    }
 
     async function loadBal() {
       try {
