@@ -304,5 +304,41 @@ function tick(){
 }
 setInterval(tick, 1000); tick();
 </script>
+<div id="page-admin" class="page" style="display:none;padding:15px;">
+<h3>ADMIN PANEL</h3>
+
+<button onclick="showAdmin('vip')" style="padding:8px;width:48%;">VIP Payments</button>
+<button onclick="showAdmin('withdraw')" style="padding:8px;width:48%;">Withdraw</button>
+
+<div id="admin-vip" style="margin-top:15px;"><p>No Pending VIP</p></div>
+<div id="admin-withdraw" style="display:none;margin-top:15px;"><p>No Pending Withdraw</p></div>
+
+<h4 style="margin-top:20px;">Transaction History</h4>
+<div id="admin-history"><p>No History</p></div>
+</div>
+
+<script>
+function showAdmin(type){
+  document.getElementById('admin-vip').style.display = type=='vip' ? 'block' : 'none';
+  document.getElementById('admin-withdraw').style.display = type=='withdraw' ? 'block' : 'none';
+}
+function loadAdmin(){
+  document.getElementById('admin-vip').innerHTML = '<p>No Pending VIP</p>';
+  document.getElementById('admin-withdraw').innerHTML = '<p>No Pending Withdraw</p>';
+}
+function approveTxn(id, type){
+  alert(type + ' Approved: ' + id);
+  loadAdmin();
+}
+function rejectTxn(id, type){
+  alert(type + ' Rejected: ' + id);
+  loadAdmin();
+}
+if(window.location.search.includes('admin=1')){
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById('page-admin').style.display='block';
+  loadAdmin();
+}
+    </script>
 </body>
 </html>
