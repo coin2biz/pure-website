@@ -9,25 +9,25 @@
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:linear-gradient(135deg,#00A8FF,#00E5C7);color:#fff;padding-bottom:90px}
-.top{background:#0077B6;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #00E5C7}
+body{background:#0A0F2E;color:#fff;padding-bottom:90px}
+.top{background:#0A0F2E;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1E2F5A}
 .hold-top{font-size:12px;color:#aaa}
-.hold-top b{color:#00C853;font-size:14px}
-.wallet-btn{background:#0098EA;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
-.wallet-btn.connected{background:#00C853}
+.hold-top b{color:#FFD700;font-size:14px}
+.wallet-btn{background:#FFD700;color:#000;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
+.wallet-btn.connected{background:#00C853;color:#fff}
 .balance-box{text-align:center;margin:16px 0 8px}
 .balance-box h1{font-size:28px;font-weight:700}
-.balance-box p{color:#fff;font-size:14px;margin-top:4px}
+.balance-box p{color:#ccc;font-size:14px;margin-top:4px}
 .stats-box{display:flex;gap:10px;margin:12px 15px}
-.stats-item{flex:1;background:#0A3D62;border:1px solid #00E5C7;border-radius:12px;padding:12px;text-align:center}
+.stats-item{flex:1;background:#13203F;border:1px solid #1E2F5A;border-radius:12px;padding:12px;text-align:center}
 .stats-item b{color:#FFD700;font-size:18px;display:block}
-.stats-item span{font-size:11px;color:#ddd}
+.stats-item span{font-size:11px;color:#aaa}
 .coin-wrap{text-align:center;margin:18px 0}
-.coin{width:184px;height:184px;border-radius:50%;background:#1e3a8a;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 50px rgba(0,168,255,.8);overflow:hidden;border:3px solid #00E5C7}
+.coin{width:184px;height:184px;border-radius:50%;background:#1e3a8a;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 50px rgba(255,215,0,.25);overflow:hidden;border:3px solid #FFD700}
 .coin img{width:100%;height:100%;object-fit:cover}
-.timer-box{background:#0A3D62;margin:15px;border-radius:15px;padding:20px;text-align:center;border:1px solid #00E5C7}
+.timer-box{background:#13203F;margin:15px;border-radius:15px;padding:20px;text-align:center;border:1px solid #1E2F5A}
 .timer-box h3{color:#FFD700;font-size:34px;letter-spacing:2px}
-.progress{height:12px;background:#333;border-radius:10px;margin:15px 0;overflow:hidden}
+.progress{height:12px;background:#0A0F2E;border:1px solid #1E2F5A;border-radius:10px;margin:15px 0;overflow:hidden}
 .progress-fill{height:100%;background:linear-gradient(90deg,#FFD700,#FFA500);width:0%;transition:0.5s}
 .btn{width:calc(100% - 30px);margin:0 15px;padding:16px;border:none;border-radius:30px;font-size:17px;font-weight:bold;cursor:pointer}
 .btn-gold{background:#FFD700;color:#000}
@@ -35,26 +35,26 @@ body{background:linear-gradient(135deg,#00A8FF,#00E5C7);color:#fff;padding-botto
 .btn-green{background:#00C853;color:#fff}
 .section{display:none;padding:0 15px}
 .section.active{display:block}
-.card{background:#0A3D62;border:1px solid #00E5C7;border-radius:12px;padding:15px;margin-bottom:12px}
+.card{background:#13203F;border:1px solid #1E2F5A;border-radius:12px;padding:15px;margin-bottom:12px}
 .card b{color:#FFD700}
-.card button{margin-top:10px;width:100%;padding:12px;border:none;border-radius:10px;background:#FFD700;font-weight:bold;cursor:pointer}
-.card label{font-size:12px;color:#ddd;display:block;margin-top:12px}
-.card input{width:100%;padding:13px;border-radius:10px;border:1px solid #00E5C7;background:#000;color:#fff;margin-top:6px;font-size:15px;outline:none}
+.card button{margin-top:10px;width:100%;padding:12px;border:none;border-radius:10px;background:#FFD700;color:#000;font-weight:bold;cursor:pointer}
+.card label{font-size:12px;color:#aaa;display:block;margin-top:12px}
+.card input{width:100%;padding:13px;border-radius:10px;border:1px solid #1E2F5A;background:#0A0F2E;color:#fff;margin-top:6px;font-size:15px;outline:none}
 .card input:focus{border-color:#FFD700}
-.wallet-addr{background:#000;padding:10px;border-radius:8px;font-size:12px;word-break:break-all;color:#ccc;margin-top:8px}
+.wallet-addr{background:#0A0F2E;padding:10px;border-radius:8px;font-size:12px;word-break:break-all;color:#ccc;margin-top:8px}
 .wallet-status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-top:6px}
 .status-off{background:#333;color:#aaa}
 .status-on{background:#00C853;color:#fff}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0077B6;display:flex;border-top:1px solid #00E5C7;z-index:100}
-.nav button{flex:1;background:none;border:none;color:#ddd;padding:14px 0;font-size:12px;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;border-top:1px solid #FFD700;z-index:100}
+.nav button{flex:1;background:none;border:none;color:#888;padding:14px 0;font-size:12px;cursor:pointer}
 .nav button.active{color:#FFD700;font-weight:bold}
 .ad-card{border:1px solid #FFD700 !important}
 .ad-card button:disabled{background:#333;color:#888}
-.hist-item{background:#000;border:1px solid #333;border-radius:10px;padding:12px;margin-top:10px}
+.hist-item{background:#0A0F2E;border:1px solid #1E2F5A;border-radius:10px;padding:12px;margin-top:10px}
 .hist-item p{font-size:12px;color:#ccc;margin-top:3px}
 .hist-badge{font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;background:#FFA500;color:#000}
-.vip-card{border:2px solid #333 !important;position:relative;overflow:hidden}
-.vip-card.active-vip{border-color:#00C853 !important;background:#0f2a1a}
+.vip-card{border:2px solid #1E2F5A !important;position:relative;overflow:hidden}
+.vip-card.active-vip{border-color:#00C853 !important;background:#13203F}
 .vip-badge{position:absolute;top:10px;right:10px;background:#00C853;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;font-weight:bold}
 .vip-price{font-size:22px;color:#FFD700;font-weight:bold;margin-top:8px}
 .vip-reward{font-size:13px;color:#ccc;margin-top:4px}
@@ -67,10 +67,10 @@ body{background:linear-gradient(135deg,#00A8FF,#00E5C7);color:#fff;padding-botto
 <div class="balance-box"><h1><span id="balance">0</span> PURE</h1><p>Balance</p><p id="vipLabel" style="font-size:13px;color:#FFD700;font-weight:bold;margin-top:4px">🆓 FREE USER</p><p id="userInfo" style="font-size:11px;color:#fff;margin-top:4px"></p></div>
 <div class="stats-box"><div class="stats-item"><b id="totalMiners">...</b><span>👥 Total Miners</span></div><div class="stats-item"><b id="totalMined">...</b><span>⛏️ Total Mined</span></div></div>
 <div class="coin-wrap"><div class="coin"><img src="https://iili.io/n4wIvrx.png" alt="PURE LOGO"></div></div>
-<div class="timer-box"><h3 id="timerText">04:00:00</h3><p id="statusText" style="color:#ddd;font-size:13px;margin-top:5px">Ready to Start</p><div class="progress"><div class="progress-fill" id="progressFill"></div></div><p style="font-size:12px;color:#ddd"><span id="progressText">0%</span> Completed - Reward: <span id="roundRewardText">50 PURE</span></p></div>
+<div class="timer-box"><h3 id="timerText">04:00:00</h3><p id="statusText" style="color:#aaa;font-size:13px;margin-top:5px">Ready to Start</p><div class="progress"><div class="progress-fill" id="progressFill"></div></div><p style="font-size:12px;color:#aaa"><span id="progressText">0%</span> Completed - Reward: <span id="roundRewardText">50 PURE</span></p></div>
 <button id="mainBtn" class="btn btn-gold" onclick="handleMain()">START MINING ⛏️</button>
-<p onclick="document.getElementById('termsBox').style.display='block'" style="text-align:center;font-size:12px;color:#fff;margin:15px auto 35px auto;cursor:pointer;text-decoration:underline;">Terms & Privacy</p>
-<div id="termsBox" style="display:none;position:fixed;top:5%;left:5%;width:90%;height:85%;background:#111;color:#fff;padding:15px;border-radius:12px;overflow:auto;z-index:999;">
+<p onclick="document.getElementById('termsBox').style.display='block'" style="text-align:center;font-size:12px;color:#888;margin:15px auto 35px auto;cursor:pointer;text-decoration:underline;">Terms & Privacy</p>
+<div id="termsBox" style="display:none;position:fixed;top:5%;left:5%;width:90%;height:85%;background:#0A0F2E;color:#fff;padding:15px;border-radius:12px;overflow:auto;z-index:999;">
 <h3>PURE AI TOKEN - Terms & Privacy</h3>
 <p>1. PURE is the original token of PURE AI TOKEN app.</p>
 <p>2. Free mining is free. No deposit required for free mining.</p>
@@ -80,18 +80,18 @@ body{background:linear-gradient(135deg,#00A8FF,#00E5C7);color:#fff;padding-botto
 <p>6. We do not sell user data.</p>
 <p>7. Fake accounts and bots will be blocked.</p>
 <p>8. Ads are shown by Adsgram. We do not control ad content.</p>
-<button onclick="document.getElementById('termsBox').style.display='none'" style="padding:8px;width:100%;background:#fff;color:#000;border-radius:8px;">Close</button>
+<button onclick="document.getElementById('termsBox').style.display='none'" style="padding:8px;width:100%;background:#FFD700;color:#000;border-radius:8px;">Close</button>
 </div>
   <div style="height:35px;"></div>
 </div>
 <div id="page-vip" class="section">
 <h2 style="margin:15px 0">VIP Plans - 30 Days</h2>
-<p style="font-size:12px;color:#fff;margin-bottom:12px">Pay via Wallet - Automatic Activate</p>
+<p style="font-size:12px;color:#aaa;margin-bottom:12px">Pay via Wallet - Automatic Activate</p>
 <div id="vipList"></div>
 </div>
 <div id="page-referral" class="section">
 <h2 style="margin:15px 0">Referral</h2>
-<div class="card"><b>Invite Friends - Earn +50 PURE</b><p style="margin-top:8px;color:#ccc;font-size:13px">Friend joins = You get 50 PURE</p><p id="refLink" style="background:#000;padding:10px;border-radius:8px;margin-top:10px;font-size:12px;word-break:break-all">Loading...</p><button onclick="copyRef()">COPY LINK</button><p style="font-size:12px;color:#ddd;margin-top:10px">Total Referrals: <b id="refCount" style="color:#FFD700">0</b></p></div>
+<div class="card"><b>Invite Friends - Earn +50 PURE</b><p style="margin-top:8px;color:#ccc;font-size:13px">Friend joins = You get 50 PURE</p><p id="refLink" style="background:#0A0F2E;padding:10px;border-radius:8px;margin-top:10px;font-size:12px;word-break:break-all">Loading...</p><button onclick="copyRef()">COPY LINK</button><p style="font-size:12px;color:#aaa;margin-top:10px">Total Referrals: <b id="refCount" style="color:#FFD700">0</b></p></div>
 </div>
 <div id="page-tasks" class="section">
 <h2 style="margin:15px 0">Tasks</h2>
@@ -103,7 +103,7 @@ body{background:linear-gradient(135deg,#00A8FF,#00E5C7);color:#fff;padding-botto
 </div>
 <div id="page-wallet" class="section">
 <h2 style="margin:15px 0">Wallet</h2>
-<div class="card" style="text-align:center"><p style="color:#ddd;font-size:13px">Your Balance</p><h1 style="font-size:30px;margin-top:5px"><span class="bal2">0</span> <span style="color:#FFD700;font-size:18px">PURE</span></h1><p style="font-size:12px;color:#ddd;margin-top:6px">Minimum Withdraw: 10000 PURE</p></div>
+<div class="card" style="text-align:center"><p style="color:#aaa;font-size:13px">Your Balance</p><h1 style="font-size:30px;margin-top:5px"><span class="bal2">0</span> <span style="color:#FFD700;font-size:18px">PURE</span></h1><p style="font-size:12px;color:#aaa;margin-top:6px">Minimum Withdraw: 10000 PURE</p></div>
 <div class="card"><b>TON Wallet</b><br><span id="walletStatus" class="wallet-status status-off">● NOT CONNECTED</span><p id="walletAddr" class="wallet-addr" style="display:none"></p><button id="copyWalletBtn" onclick="copyWallet()" style="display:none;background:#333;color:#fff">COPY ADDRESS</button></div>
 <div class="card"><b>Withdraw PURE</b><label>1. Your Wallet Address</label><input type="text" id="withdrawWallet" placeholder="" readonly><label>2. Withdraw Amount (Min 10000 PURE)</label><input type="number" id="withdrawAmt" placeholder=""><button onclick="doWithdraw()">WITHDRAW</button><p id="withdrawMsg" style="font-size:12px;color:#FFD700;margin-top:8px"></p></div>
 <div class="card"><b>Withdraw History</b><div id="withdrawHistory"><p style="font-size:12px;color:#888;margin-top:8px">No withdrawals yet.</p></div></div>
