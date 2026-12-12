@@ -240,7 +240,7 @@ async function addBalanceAPI(amount, type){
 }
 loadBalance();
 async function doTask(btn, reward, url, type){ window.open(url,'_blank'); btn.innerText = 'VERIFYING...'; btn.disabled = true; setTimeout(async ()=>{ let d = await addBalanceAPI(reward, type); if(d) alert('+' + reward + ' PURE Added!'); else { balance += reward; updateBalance(); } btn.innerText = 'DONE ✅'; }, 3000); }
-const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({ manifestUrl: 'https://pure-up32.onrender.com/tonconnect-manifest.json', buttonRootId: null, actionsConfiguration: { twaReturnUrl: 'https://t.me/pureaitoken_bot/app' } });
+const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({ manifestUrl: 'https://raw.githubusercontent.com/coin2biz/pure-website/main/tonconnect-manifest.json', buttonRootId: null, actionsConfiguration: { twaReturnUrl: 'https://t.me/pureaitoken_bot/app' } });
 let walletAddress = localStorage.getItem(getKey('pure_wallet'))||'';
 function updateWalletUI(){
   const btn = document.getElementById('tonBtn'); const status = document.getElementById('walletStatus'); const addrEl = document.getElementById('walletAddr'); const copyBtn = document.getElementById('copyWalletBtn'); const wInput = document.getElementById('withdrawWallet');
