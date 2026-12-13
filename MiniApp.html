@@ -339,6 +339,23 @@ async function loadWithdrawHistory(){
     box.innerHTML = html;
   }catch(e){}
 }
+  async function loadLatestPayouts(){
+  try{
+    let res = await fetch(API_URL + '/api/latest-payouts');
+    let list = await res.json();
+    let box = document.getElementById('latestPayouts');
+    if(!box) return;
+    if(!list || list.length === 0){ box.innerHTML = '<p style="font-size:12px;color:#888">No payouts yet.</p>'; return; }
+    let html = '';
+    for(let w of list){
+      let masked = w.wallet ? w.wallet.slice(0,4) + '...' + w.wallet.slice(-4) : '---';
+      let txBtn = w.txHash ? `<br><a href="https://tonviewer.com/transaction/${w.txHash}" target="_blank" style="color:#FFD700">View on Tonviewer</a>` : '';
+      html += `<div class="hist-item"><p><b>${w.amount} PURE - Paid</b></p><p>Wallet: ${masked}</p><p>${txBtn}</p></div>`;
+    }
+    box.innerHTML = html;
+  }catch(e){}
+}
+loadLatestPayouts();
 </script>
 </body>
 </html>
