@@ -358,6 +358,17 @@ async function loadWithdrawHistory(){
   }catch(e){}
 }
 loadLatestPayouts();
+document.querySelector('.ad-card').addEventListener('click', function(){
+  show_9978326().then(() => {
+    let bal = parseFloat(localStorage.getItem('pureBalance') || 0);
+    bal = bal + 5;
+    localStorage.setItem('pureBalance', bal);
+    updateBalance();
+    alert('Ad watched! +5 PURE added');
+  }).catch(() => {
+    alert('Ad not ready, try again');
+  });
+});
 </script>
 </body>
 </html>
