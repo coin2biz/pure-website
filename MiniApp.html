@@ -246,7 +246,7 @@ async function loadBalance(){
   try{
     let res = await fetch(API_URL + '/api/balance?userId=' + USER_ID);
     let data = await res.json();
-    if(data && typeof data.balance !== 'undefined'){ balance = data.balance; updateBalance(); if(data.vip){ currentVIP = data.vip; vipExpiry = data.vipExpiry || vipExpiry; renderVIP(); } if(typeof data.referrals !== 'undefined') document.getElementById('refCount').innerText = data.referrals; }
+    if(data && typeof data.balance !== 'undefined'){ balance = data.balance; updateBalance(); loadWithdrawHistory(); if(data.vip){ currentVIP = data.vip; vipExpiry = data.vipExpiry || vipExpiry; renderVIP(); } if(typeof data.referrals !== 'undefined') document.getElementById('refCount').innerText = data.referrals; }
   }catch(e){}
 }
 async function loadTotalMiners(){
