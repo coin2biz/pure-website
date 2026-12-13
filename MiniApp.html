@@ -322,6 +322,20 @@ function tick(){
   btn.innerText = 'MINING... ⛏️'; btn.className='btn btn-grey'; btn.disabled=true;
 }
 setInterval(tick, 1000); tick();
+async function loadWithdrawHistory(){
+  if(!USER_ID) return;
+  try{
+    let res = await fetch(API_URL + '/api/withdrawals/' + USER_ID);
+    let list = await res.json();
+    let box = document.getElementById('withdrawHistory');
+    if(!list || list.length === 0) return;
+    let html = '';
+    for(let w of list){
+      html += `<div class="hist-item"><p><b>${w.amount} PURE - ${w.status}</b></p><p>Wallet: ${w.wallet.slice(0,4)}...${w.wallet.slice(-4)}</p><p><a href="https://tonviewer.com/transaction/${w.txHash}" target="_blank">View on Tonviewer</a></p></div>`;
+    }
+    box.innerHTML = html;
+  }catch(e){}
+      }
 </script>
 </body>
 </html>
