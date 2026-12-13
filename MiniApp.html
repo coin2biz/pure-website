@@ -325,17 +325,20 @@ setInterval(tick, 1000); tick();
 async function loadWithdrawHistory(){
   if(!USER_ID) return;
   try{
-    let res = await fetch(API_URL + '/api/withdrawals/' + USER_ID);
-    let list = await res.json();
+    let res = await fetch(API_URL + '/api/history?userId=' + USER_ID);
+    let data = await res.json();
+    let list = data.history || data.WithdrawalHistory || [];
     let box = document.getElementById('withdrawHistory');
     if(!list || list.length === 0) return;
     let html = '';
     for(let w of list){
-      html += `<div class="hist-item"><p><b>${w.amount} PURE - ${w.status}</b></p><p>Wallet: ${w.wallet.slice(0,4)}...${w.wallet.slice(-4)}</p><p><a href="https://tonviewer.com/transaction/${w.txHash}" target="_blank">View on Tonviewer</a></p></div>`;
+      let masked = w.wallet ? w.wallet.slice(0,4) + '...' + w.wallet.slice(-4) : '';
+      let txBtn = w.txHash ? `<br><a href="https://tonviewer.com/transaction/${w.txHash}" target="_blank" style="color:#FFD700;font-size:12px">View on Tonviewer</a>` : '';
+      html += `<div class="hist-item"><p><b>${w.amount} PURE</b> <span class="hist-badge">${w.status || 'Paid'}</span></p><p>Wallet: ${masked}</p><p>${txBtn}</p></div>`;
     }
     box.innerHTML = html;
   }catch(e){}
-      }
+}
 </script>
 </body>
 </html>
