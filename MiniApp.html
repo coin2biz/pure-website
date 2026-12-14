@@ -93,7 +93,7 @@ body{background:#0A0F2E;color:#fff;padding-bottom:90px}
   <div style="height:35px;"></div>
 </div>
 <div id="page-vip" class="section">
-<h2 style="margin:15px 0">VIP Plans - 30 Days</h2>
+<h2 style="margin:15px 0">VIP Plans</h2>
 <p style="font-size:12px;color:#aaa;margin-bottom:12px">Pay via Wallet - Automatic Activate</p>
 <div id="vipList"></div>
 </div>
@@ -206,10 +206,10 @@ async function claimHoldBonus(){
   else { balance += 100000; updateBalance(); localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('100K FREE Claimed!'); }
 }
 const VIP_LEVELS = {
-  silver: { name:"SILVER", emoji:"🥈", priceTON:1, reward:500, hours:24, days:30 },
-  gold: { name:"GOLD", emoji:"🥇", priceTON:2, reward:800, hours:24, days:30 },
-  platinum: { name:"PLATINUM", emoji:"🪙", priceTON:2.5, reward:1000, hours:24, days:30 },
-  diamond: { name:"DIAMOND", emoji:"💎", priceTON:3, reward:1200, hours:24, days:30 }
+  silver: { name:"SILVER", emoji:"🥈", priceTON:1, reward:500, hours:24 },
+  gold: { name:"GOLD", emoji:"🥇", priceTON:2, reward:800, hours:24 },
+  platinum: { name:"PLATINUM", emoji:"🪙", priceTON:2.5, reward:1000, hours:24 },
+  diamond: { name:"DIAMOND", emoji:"💎", priceTON:3, reward:1200, hours:24 }
 };
 let currentVIP = localStorage.getItem(getKey('pure_vip')) || 'free';
 let vipExpiry = parseInt(localStorage.getItem(getKey('pure_vip_expiry'))||'0');
