@@ -414,12 +414,12 @@ document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
 </script>
 <script type="text/javascript" src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 <script>
-  let adexiumWidget = new AdexiumWidget({
-    wid: '53438159-3586-4042-9a0e-09079f4bb91a',
-    adFormat: 'interstitial'
-  });
 
-  function showAdexiumAd() {
+    function showAdexiumAd() {
+    let adexiumWidget = new AdexiumWidget({
+        wid: '53438159-3586-4042-9a0e-09079f4bb91a',
+        adFormat: 'interstitial'
+    });
     adexiumWidget.showAd().then(() => {
       let bal = parseFloat(localStorage.getItem('pureBalance') || '0');
       bal = bal + 5;
