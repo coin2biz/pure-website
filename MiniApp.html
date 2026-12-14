@@ -206,10 +206,10 @@ async function claimHoldBonus(){
   else { balance += 100000; updateBalance(); localStorage.setItem(getKey('pure_hold_claimed'),'1'); updateHoldClaimBtn(); alert('100K FREE Claimed!'); }
 }
 const VIP_LEVELS = {
-  silver: { name:"SILVER", emoji:"🥈", priceTON:1, reward:500, hours:24 },
-  gold: { name:"GOLD", emoji:"🥇", priceTON:2, reward:800, hours:24 },
-  platinum: { name:"PLATINUM", emoji:"🪙", priceTON:2.5, reward:1000, hours:24 },
-  diamond: { name:"DIAMOND", emoji:"💎", priceTON:3, reward:1200, hours:24 }
+  silver: { name:"SILVER", emoji:"🥈", priceTON:10, reward:500, hours:24 },
+  gold: { name:"GOLD", emoji:"🥇", priceTON:20, reward:800, hours:24 },
+  platinum: { name:"PLATINUM", emoji:"🪙", priceTON:25, reward:1000, hours:24 },
+  diamond: { name:"DIAMOND", emoji:"💎", priceTON:30, reward:1200, hours:24 }
 };
 let currentVIP = localStorage.getItem(getKey('pure_vip')) || 'free';
 let vipExpiry = parseInt(localStorage.getItem(getKey('pure_vip_expiry'))||'0');
