@@ -425,6 +425,9 @@ document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
       bal = bal + 5;
       localStorage.setItem('pureBalance', bal);
       updateBalance();
+      let ac = parseInt(localStorage.getItem('adexiumToday') || '0') + 1;
+localStorage.setItem('adexiumToday', ac);
+document.getElementById('adexiumCount').innerText = 'Today: ' + ac + '/30 Ads';
       alert('Ad watched! +5 PURE added');
     }).catch(() => {
       alert('No ad available, please try again later');
