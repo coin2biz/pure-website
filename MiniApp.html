@@ -472,6 +472,45 @@ function showAdexiumAd() {
   alert(`Ad paathaachu da! +3 PURE | Today: ${today}/10`);
   location.reload();
   }
+  let tadsController = null;
+let tadsLoading = false;
+
+async function watchAd(type){
+  if(type !== 'tads') return;
+  let today = Number(localStorage.getItem('tads_today') || 0);
+  if(today >= 10){
+    alert('Today 10/10 completed');
+    return;
+  }
+  if(!tadsController && !tadsLoading){
+    tadsLoading = true;
+    try{
+      tadsController = await window.tads.ads.init({
+        placement: 13888,
+        type: 'FULLSCREEN_REWARDED',
+        onShowReward: () => {
+          let t = Number(localStorage.getItem('tads_today') || 0) + 1;
+          localStorage.setItem('tads_today', t);
+          let bal = Number(localStorage.getItem('pure_balance') || 0) + 3;
+          localStorage.setItem('pure_balance', bal);
+          alert(`Ad watched! +3 PURE | Today: ${t}/10`);
+          location.reload();
+        },
+        onAdsNotFound: () => {
+          alert('No ad right now, try again in 2 minutes');
+        }
+      });
+    }catch(e){
+      alert('TADS failed to load, open in Telegram');
+      tadsLoading = false;
+      return;
+    }
+    tadsLoading = false;
+  }
+  if(tadsController){
+    tadsController.showAd();
+  }
+  }
 </script>
 </body>
 </html>
