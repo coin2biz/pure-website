@@ -439,39 +439,6 @@ function showAdexiumAd() {
   function watchAd(type){
   if(type !== 'tads') return;
 
-  // 1. TADS ad kaatu da
-  try{
-    if(window.tads && window.tads.show){
-      window.tads.show();
-    } else if(window.TadsWidget && window.TadsWidget.show){
-      window.TadsWidget.show();
-    } else {
-      // Widget auto load aagala na, widget-a manual-a load pannu da
-      let s = document.createElement('script');
-      s.src = 'https://w.tads.me/widget.js';
-      s.setAttribute('data-app','app_0TTt8x3fUPcYZOTe');
-      document.head.appendChild(s);
-      alert('Ad loading da... konjam wait panni malli Watch click pannu da');
-      return;
-    }
-  }catch(e){ console.log(e); }
-
-  // 2. Count + Reward da
-  let today = Number(localStorage.getItem('tads_today') || 0);
-  if(today >= 10){
-    alert('Today 10/10 mudinjiduchu da!');
-    return;
-  }
-  today = today + 1;
-  localStorage.setItem('tads_today', today);
-
-  let bal = Number(localStorage.getItem('pure_balance') || 0);
-  bal = bal + 3;
-  localStorage.setItem('pure_balance', bal);
-
-  alert(`Ad paathaachu da! +3 PURE | Today: ${today}/10`);
-  location.reload();
-  }
   let tadsController = null;
 let tadsLoading = false;
 
