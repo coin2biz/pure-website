@@ -8,8 +8,6 @@
 <script src="https://unpkg.com/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script src='//libtl.com/sdk.js' data-zone='12487310' data-sdk='show_12487310'></script>
-<script src="https://w.tads.me/widget.js" data-app="app_0TTt8x3fUPcYZOTe"></script>
-<script type="text/javascript" src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -121,28 +119,6 @@ body{background:#0A0F2E;color:#fff;padding-bottom:90px}
   <button class="watch-btn" onclick="watchAd('adsgram')">Watch</button>
 </div>
 
-<div class="card ad-card">
-  <b>▶️ Ads from Adexium</b><br>
-  <span>Reward: 5 PURE</span><br>
-  <span id="adexiumCount">Today: 0/30 Ads</span><br>
-  <button class="watch-btn" onclick="showAdexiumAd()">Watch</button>
-</div>
-
-<div class="card ad-card">
-  <b>▶️ Ads from GigaPub</b><br>
-  <span>Reward: 5 PURE</span><br>
-  <span>Today: 0/10 Ads</span><br>
-  <button class="watch-btn" onclick="watchAd('gigapub')">Watch</button>
-</div>
-
-<div class="card ad-card">
-  <b>▶️ Ads from TADS</b><br>
-  <span>Reward: 3 PURE</span><br>
-  <span>Today: 0/10 Ads</span><br>
-  <button class="watch-btn" onclick="watchAd('tads')">Watch</button>
-</div>
-
-<!-- DRAM STYLE ADS - END -->
 <div class="card"><b>Visit Website</b><br><span style="font-size:13px;color:#ccc">Reward: 5 PURE</span><button onclick="doTask(this,5,'https://pureaitoken.xyz','visit_website')">DO TASK</button></div>
 <div class="card"><b>Follow on Facebook</b><br><span style="font-size:13px;color:#ccc">Reward: 5 PURE</span><button onclick="doTask(this,5,'https://facebook.com/pureaitoken','follow_facebook')">DO TASK</button></div>
 <div class="card"><b>Follow on Instagram</b><br><span style="font-size:13px;color:#ccc">Reward: 5 PURE</span><button onclick="doTask(this,5,'https://instagram.com/pureaitoken','follow_instagram')">DO TASK</button></div>
@@ -416,68 +392,7 @@ document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
 <script type="text/javascript" src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 <script>
 
-function showAdexiumAd() {
-    try {
-        let w = new AdexiumWidget({
-            wid: '53438159-3586-4042-9a0e-09079f4bb91a',
-            adFormat: 'interstitial'
-        });
-        w.showAd().then(() => {
-            let bal = parseInt(localStorage.getItem('pureBalance') || '0') + 5;
-            localStorage.setItem('pureBalance', bal);
-            updateBalance();
-            let ac = parseInt(localStorage.getItem('adexiumToday') || '0') + 1;
-            localStorage.setItem('adexiumToday', ac);
-            document.getElementById('adexiumCount').innerText = 'Today: ' + ac + '/30 Ads';
-        }).catch((e) => {
-            alert('No ad available');
-        });
-    } catch (e) {
-        alert('Adexium error: ' + e);
-    }
-}
-  function watchAd(type){
-  if(type !== 'tads') return;
-
-  let tadsController = null;
-let tadsLoading = false;
-
-async function watchAd(type){
-  if(type !== 'tads') return;
-  let today = Number(localStorage.getItem('tads_today') || 0);
-  if(today >= 10){
-    alert('Today 10/10 completed');
-    return;
-  }
-  if(!tadsController && !tadsLoading){
-    tadsLoading = true;
-    try{
-      tadsController = await window.tads.ads.init({
-        placement: 13888,
-        type: 'FULLSCREEN_REWARDED',
-        onShowReward: () => {
-          let t = Number(localStorage.getItem('tads_today') || 0) + 1;
-          localStorage.setItem('tads_today', t);
-          let bal = Number(localStorage.getItem('pure_balance') || 0) + 3;
-          localStorage.setItem('pure_balance', bal);
-          alert(`Ad watched! +3 PURE | Today: ${t}/10`);
-          location.reload();
-        },
-        onAdsNotFound: () => {
-          alert('No ad right now, try again in 2 minutes');
-        }
-      });
-    }catch(e){
-      alert('TADS failed to load, open in Telegram');
-      tadsLoading = false;
-      return;
-    }
-    tadsLoading = false;
-  }
-  if(tadsController){
-    tadsController.showAd();
-  }
-  }
+  
 </script>
 </body>
 </html>
