@@ -386,8 +386,10 @@ async function loadWithdrawHistory(){
 }
 loadLatestPayouts();
 document.querySelector('.ad-card').addEventListener('click', function(){
+  document.getElementById('monetagSpin').innerText = ' ⏳';
   show_12487310().then (async() => {
    await addbalanceAPI(10,'monetag');
+    document.getElementById('monetagSpin').innerText = '';
     updateBalance();
     let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
 localStorage.setItem('monetagToday', mc);
