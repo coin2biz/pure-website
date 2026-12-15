@@ -384,25 +384,17 @@ async function loadWithdrawHistory(){
     box.innerHTML = html;
   }catch(e){}
 }
-document.getElementById('monetagBtn').addEventListener('click', function(){
+function watchMonetag(){
   document.getElementById('monetagSpin').innerText = ' ⏳';
-  show_12487310().then (async() => {
-   await addbalanceAPI(10,'monetag');
+  show_12487310().then(async()=>{
+    await addbalanceAPI(10,'monetag');
     document.getElementById('monetagSpin').innerText = '';
-    updateBalance();
-    let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
-    localStorage.setItem('monetagToday', mc);
-    document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
-  }).catch(() => {
+  }).catch(()=>{
     document.getElementById('monetagSpin').innerText = '';
     alert('Ad not ready, try again');
   });
-});
-</script>
-<script type="text/javascript" src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
-<script>
-
-  
+}
+</script>  
 </script>
 </body>
 </html>
