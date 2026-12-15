@@ -388,6 +388,10 @@ function watchMonetagAd(){
   document.getElementById('adSpin').innerText = ' ⏳';
   show_12487310().then(async()=>{
     await addbalanceAPI(10,'monetag');
+    updateBalance();
+    let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
+    localStorage.setItem('monetagToday', mc);
+    document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
     document.getElementById('adSpin').innerText = '';
   }).catch(()=>{
     document.getElementById('adSpin').innerText = '';
