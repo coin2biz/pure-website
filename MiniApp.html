@@ -383,7 +383,7 @@ document.querySelector('.ad-card').addEventListener('click', function(){
     let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
 localStorage.setItem('monetagToday', mc);
 document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
-    alert('Ad watched! +5 PURE added');
+    alert('Ad watched! +10 PURE added');
   }).catch(() => {
     alert('Ad not ready, try again');
   });
