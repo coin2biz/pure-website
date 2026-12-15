@@ -384,13 +384,13 @@ async function loadWithdrawHistory(){
     box.innerHTML = html;
   }catch(e){}
 }
-function watchMonetag(){
-  document.getElementById('monetagSpin').innerText = ' ⏳';
+function watchMonetagAd(){
+  document.getElementById('adSpin').innerText = ' ⏳';
   show_12487310().then(async()=>{
     await addbalanceAPI(10,'monetag');
-    document.getElementById('monetagSpin').innerText = '';
+    document.getElementById('adSpin').innerText = '';
   }).catch(()=>{
-    document.getElementById('monetagSpin').innerText = '';
+    document.getElementById('adSpin').innerText = '';
     alert('Ad not ready, try again');
   });
 }
