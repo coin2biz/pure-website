@@ -386,7 +386,7 @@ async function loadWithdrawHistory(){
 }
 loadLatestPayouts();
 document.querySelector('.ad-card').addEventListener('click', function(){
-  show_12487310().then async(() => {
+  show_12487310().then (async() => {
    await addbalanceAPI(10,'monetag');
     updateBalance();
     let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
