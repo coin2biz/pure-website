@@ -384,17 +384,17 @@ async function loadWithdrawHistory(){
     box.innerHTML = html;
   }catch(e){}
 }
-loadLatestPayouts();
-document.querySelector('.ad-card').addEventListener('click', function(){
+document.getElementById('monetagBtn').addEventListener('click', function(){
   document.getElementById('monetagSpin').innerText = ' ⏳';
   show_12487310().then (async() => {
    await addbalanceAPI(10,'monetag');
     document.getElementById('monetagSpin').innerText = '';
     updateBalance();
     let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
-localStorage.setItem('monetagToday', mc);
-document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
+    localStorage.setItem('monetagToday', mc);
+    document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
   }).catch(() => {
+    document.getElementById('monetagSpin').innerText = '';
     alert('Ad not ready, try again');
   });
 });
