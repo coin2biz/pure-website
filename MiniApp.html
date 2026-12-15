@@ -377,7 +377,7 @@ loadLatestPayouts();
 document.querySelector('.ad-card').addEventListener('click', function(){
   show_12487310().then(() => {
     let bal = parseFloat(localStorage.getItem('pureBalance') || 0);
-    bal = bal + 5;
+    bal = bal + 10;
     localStorage.setItem('pureBalance', bal);
     updateBalance();
     let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
