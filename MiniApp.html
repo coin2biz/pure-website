@@ -162,6 +162,19 @@ const WITHDRAW_WALLET = "UQCiaxkBjc3BYLxcw4Zf63CmEx0SI7jfA8bkS29dSrvhig0V";
 const PURE_JETTON = "EQAS3BU-wKhd97ESu2HGodWYhh-yA6VBoC9gl4vEYz4LtxIf";
 function getKey(k){ return k + '_' + (USER_ID || 'guest'); }
 let balance = 0;
+async function loadServerBalance(){
+  if(!USER_ID) return;
+  try{
+    let r = await fetch(API_URL + '/api/balance?userId=' + USER_ID);
+    let d = await r.json();
+    if(d.balance !== undefined){
+      balance = d.balance;
+      let b = document.getElementById('balance');
+      if(b) b.innerText = balance + ' PURE';
+    }
+  }catch(e){}
+}
+loadServerBalance();
 let holdBalance = 0;
 let miningStart = parseInt(localStorage.getItem(getKey('pure_mining_start'))||'0');
 let miningDone = localStorage.getItem(getKey('pure_mining_done'))==='1';
