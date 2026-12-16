@@ -397,20 +397,17 @@ async function loadWithdrawHistory(){
     box.innerHTML = html;
   }catch(e){}
 }
-function watchMonetagAd(){
+  function watchMonetagAd(){
   document.getElementById('adSpin').innerText = '...';
   show_12487310().then(async()=>{
-    
-    window.Telegram.WebApp.openTelegramLink("https://t.me/pureaitoken_bot?start=watchad");
+    await addbalanceAPI(10, 'monetag');
+    updateBalance();
     document.getElementById('adSpin').innerText = '';
+    alert("✅ +10 PURE Added!");
   }).catch(()=>{
     document.getElementById('adSpin').innerText = '';
   });
-}
-
-function goToBot(){
-  window.Telegram.WebApp.openTelegramLink("https://t.me/pureaitoken_bot?start=watchad");
-}
+  }
 </script>  
 </script>
 </body>
