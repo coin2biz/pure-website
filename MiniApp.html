@@ -287,6 +287,18 @@ async function addBalanceAPI(amount, type){
   try{ let res = await fetch(API_URL + '/api/add-balance', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userId: USER_ID, amount: amount, type: type || 'task' })}); let d = await res.json(); if(d && typeof d.balance !== 'undefined'){ balance = d.balance; updateBalance(); return d; } }catch(e){} return null;
 }
 loadBalance();
+  async function claimWatchAd(){
+  if(!USER_ID) return;
+  try{
+    let res = await fetch(API_URL + '/api/watchad?userId=' + USER_ID);
+    let data = await res.json();
+    if(data && typeof data.balance !== 'undefined'){
+      balance = data.balance;
+      updateBalanceUI();
+    }
+  }catch(e){
+  }
+  }
 async function doTask(btn, reward, url, type){ window.open(url,'_blank'); btn.innerText = 'VERIFYING...'; btn.disabled = true; setTimeout(async ()=>{ let d = await addBalanceAPI(reward, type); if(d) alert('+' + reward + ' PURE Added!'); else { balance += reward; updateBalance(); } btn.innerText = 'DONE ✅'; }, 3000); }
 const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({ manifestUrl: 'https://raw.githubusercontent.com/coin2biz/pure-website/main/tonconnect-manifest.json', buttonRootId: null, actionsConfiguration: { twaReturnUrl: 'https://t.me/pureaitoken_bot/app' } });
 let walletAddress = localStorage.getItem(getKey('pure_wallet'))||'';
