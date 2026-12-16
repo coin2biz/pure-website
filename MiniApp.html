@@ -108,7 +108,7 @@ body{background:#0A0F2E;color:#fff;padding-bottom:90px}
 <b>▶️ Ads from Monetag</b><br>
 <span>Reward: 10 PURE</span><br>
 <span id="monetagCount">Today: 0/100 Ads</span><br>
-<button id="watchAdBtn" onclick="goToBot()">▶ Watch Ad <span id="adSpin"></span></button>
+<button id="watchAdBtn" onclick="watchMonetagAd()">▶ Watch Ad</button>
 </div> 
 
 <div class="card ad-card">
@@ -398,18 +398,18 @@ async function loadWithdrawHistory(){
   }catch(e){}
 }
 function watchMonetagAd(){
-  document.getElementById('adSpin').innerText = ' ⏳';
+  document.getElementById('adSpin').innerText = '...';
   show_12487310().then(async()=>{
-    await addbalanceAPI(10,'monetag');
-    updateBalance();
-    document.getElementById('taskBalance').innerText = document.getElementById('balance').innerText;
-    let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
-    localStorage.setItem('monetagToday', mc);
-    document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
+    
+    window.Telegram.WebApp.openTelegramLink("https://t.me/pureaitoken_bot?start=watchad");
     document.getElementById('adSpin').innerText = '';
   }).catch(()=>{
     document.getElementById('adSpin').innerText = '';
   });
+}
+
+function goToBot(){
+  window.Telegram.WebApp.openTelegramLink("https://t.me/pureaitoken_bot?start=watchad");
 }
 </script>  
 </script>
