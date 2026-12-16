@@ -402,6 +402,7 @@ function watchMonetagAd(){
   show_12487310().then(async()=>{
     await addbalanceAPI(10,'monetag');
     updateBalance();
+    document.getElementById('taskBalance').innerText = document.getElementById('balance').innerText;
     let mc = parseInt(localStorage.getItem('monetagToday') || '0') + 1;
     localStorage.setItem('monetagToday', mc);
     document.getElementById('monetagCount').innerText = 'Today: ' + mc + '/50 Ads';
